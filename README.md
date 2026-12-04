@@ -1,41 +1,70 @@
-# ParkLab República Dominicana
+# ParkLab Korea (파크랩 한국)
 
-Una comunidad abierta de datos, ciencia y áreas protegidas en la República Dominicana.
+데이터, 과학, 보호지역을 위한 열린 공동체. 2021년 국립공원공단에서 시작한 학습 공동체 파크랩의 한국 사이트입니다.
 
-Sitio web: https://parklabdr.org/
+- 사이트: https://parklabkr.org/ (한국어, 스페인어, 영어)
+- 자매 지부: [ParkLab DR](https://parklabdr.org/) (도미니카공화국). 이 저장소는 [osgeokr/parklab-dr](https://github.com/osgeokr/parklab-dr)에서 출발했습니다.
 
-## Cómo actualizar el sitio
+## 구조: 공통 틀과 지부 내용
 
-Todo el contenido (talleres, fotos, personas y socios) está en el bloque `<script id="site-data">` al inicio de `index.html`. Cada texto tiene una versión en español (`es`) y en coreano (`ko`).
+디자인과 기능(공통 틀)을 지부마다 다른 글과 사진(지부 내용)과 나누어 두었습니다. 새 지부는 내용만 바꾸면 되고, 틀을 고치면 모든 지부가 함께 좋아집니다.
 
-## 사이트 수정 방법
+| 위치 | 무엇 | 누가 고치나 |
+|---|---|---|
+| `chapter.json` | 지부 설정: 이름, 주소, 언어 목록, 국기 | 지부 |
+| `content/site.json` | 홈 화면의 글과 사진 경로 (언어별) | 지부 |
+| `content/posts/`, `guides/`, `tools/` | 소식, 안내서, 도구 (파일 하나가 글 하나) | 지부 |
+| `img/` | 사진과 로고 | 지부 |
+| `engine/` | 공통 틀: `template.html`(디자인), `ui.json`(메뉴와 버튼 문구), `build_site.py`(생성기), `photos.py`(사진 도구) | 공통 |
+| `index.html`, `news/`, `guides/`, `sitemap.xml`, `robots.txt` | 생성된 파일. 직접 고치지 않습니다 | 생성기 |
 
-모든 내용(워크숍, 사진, 사람, 협력기관)은 `index.html` 앞부분의 `<script id="site-data">` 블록에 있습니다. 각 문장은 스페인어(`es`)와 한국어(`ko`)로 되어 있습니다.
+## 내용을 고치는 방법
 
+1. `content/site.json`을 고칩니다. 문장마다 `ko`, `es`, `en`을 적습니다. 빠진 언어는 한국어가 대신 나옵니다.
+2. `engine` 폴더에서 `python build_site.py`를 실행합니다. `index.html`이 다시 만들어집니다.
+3. `index.html`을 브라우저로 열어 확인한 뒤 올립니다.
 
-## Enlaces a los materiales / 교육자료 링크 규칙
+`"todo"`로 적은 메모는 사이트에 나오지 않고, 생성할 때 확인 목록으로 출력됩니다.
 
-- ID de cada capacitación / 연수 ID: `cap-AÑO-N` (N = número acumulado de la Capacitación en el Uso de Datos / 연수 누적 회차). Ej. `cap-2025-3`, `cap-2026-4`.
-- Dirección / 주소: `https://parklabdr.org/#materiales/<ID>`
-  - `#materiales/<ID>/preparacion`: QGIS y datos / 설치와 데이터
-  - `#materiales/<ID>/guias`: guías de los talleres / 실습 교안
-- Para publicar materiales de una capacitación, agregue `downloads` o `parts[].pdf` a su entrada en `site-data`; aparecerá sola en la página Materiales. / 연수 항목에 `downloads` 또는 `parts[].pdf`를 넣으면 교육자료 페이지에 자동으로 나타납니다.
-- Archivos en GitHub Releases: use el ID como etiqueta (`cap-2025-3`). La etiqueta `taller-2026-11` se mantiene para no romper enlaces. / 릴리스 태그는 연수 ID와 같게. 기존 `taller-2026-11` 태그는 링크 보존을 위해 유지
-- `#descargas` (enlace antiguo, ya compartido) lleva a los materiales más recientes. / 예전 링크 `#descargas`는 최신 연수 자료로 이동
+## 사진을 넣는 방법
+
+원본 사진을 자리별 폴더에 담아 두면 사진 도구가 크기와 용량을 맞추고, 사진 속 촬영 위치와 시간 정보를 지운 뒤 사이트에 연결합니다. 원본은 저장소에 올리지 않습니다.
+
+```
+python photos.py --init 사진폴더     # 자리별 하위 폴더 만들기 (처음 한 번)
+python photos.py 사진폴더            # 사진을 사이트에 반영
+python build_site.py
+```
+
+| 폴더 | 자리 | 장수 |
+|---|---|---|
+| `1_hero` | 첫 화면 큰 사진 | 4장, 가로 |
+| `2_strip` | 흘러가는 사진 띠 | 10장 안팎, 가로 |
+| `3_about` | 소개 글 옆 | 1장, 가로 |
+| `4_activities/<활동 id …>` | 활동별 사진 | 4장씩, 가로 |
+| `5_people` | 프로필 (파일 이름 = 사람 key) | 사람마다 1장 |
+| `6_partners` | 기관 로고 | 필요한 만큼 |
+| `7_share` | 링크 공유 미리보기 대표 사진 | 1장, 가로 |
+| `8_logo` | 지부 로고 (`logo.png`, `mark.png`) | 선택 |
+
+사진이 아직 없는 자리는 `python photos.py --placeholders`가 자리 표시 그림으로 채웁니다.
+
+## 소식과 안내서를 올리는 방법
+
+날짜가 중요한 소식(행사, 출시, 보도)은 `content/posts/AAAA-MM-DD-주제.json`, 두고 읽는 실습 안내서는 `content/guides/주제.json`으로 추가하고 `python build_site.py`를 실행합니다. 글마다 언어별 페이지와 공유용 이미지(1200 × 630, 1080 × 1080)가 만들어집니다. 항목과 본문 쓰는 법은 `engine/build_site.py` 맨 위에 있습니다.
+
+기본 언어(한국어) 페이지는 `/news/<slug>/`, 다른 언어는 `/news/<slug>/es/`처럼 언어 코드가 붙습니다. 어떤 언어를 빼고 쓰면 그 언어 페이지는 만들어지지 않습니다.
+
+## 새 지부나 새 언어를 추가할 때
+
+- 새 지부: 이 저장소를 복사한 뒤 `chapter.json`, `content/`, `img/`만 바꿉니다. `engine/`은 그대로 둡니다.
+- 새 언어: `chapter.json`의 `langs`에 언어 코드를 더하고, `engine/ui.json`과 `content/site.json`의 문장에 그 언어를 적습니다. `langs`의 첫 번째가 기본 언어입니다.
+- 도메인 연결: 도메인을 등록한 뒤 `chapter.json`의 `"cname"`을 `true`로 바꾸고 다시 생성하면 `CNAME` 파일이 만들어집니다.
+
+필요 환경: Python 3.9 이상, Pillow, Noto Sans CJK 글꼴(`PARKLAB_FONTS` = 글꼴 폴더).
 
 ---
 
-En el marco del Proyecto de Fortalecimiento del Monitoreo del Cambio Climático en Parques Nacionales basado en TIC (KOICA y MMARN), ejecutado por el Servicio de Parques Nacionales de Corea (KNPS).
+**Español.** Sitio de ParkLab Corea en coreano, español e inglés. El diseño y las funciones (`engine/`) están separados del contenido de cada capítulo (`chapter.json`, `content/`, `img/`). Para actualizar el sitio, edite `content/site.json` y ejecute `python build_site.py` en la carpeta `engine`.
 
-## Guías, Noticias y Herramientas / 안내서, 소식, 도구
-
-Cada guía, noticia y herramienta tiene su propia página (`/guias/<slug>/`, `/noticias/<slug>/`, `/herramientas/<slug>/`, y `/ko/` para coreano) con vista previa para Facebook, WhatsApp, X y LinkedIn. Las páginas, las imágenes para compartir (1200 × 630) y para Instagram (1080 × 1080), la lista en `index.html` y `sitemap.xml` se generan con `_build/build_site.py` (carpeta `_build` de este repositorio; no forma parte del sitio).
-
-안내서, 소식, 도구는 각각 별도 페이지(`/guias/<slug>/`, `/noticias/<slug>/`, `/herramientas/<slug>/`, 한국어는 끝에 `/ko/`)를 가지며 페이스북, WhatsApp, X, LinkedIn에서 미리보기가 나옵니다. 페이지, 공유 이미지(1200 × 630), 인스타그램 이미지(1080 × 1080), `index.html`의 목록, `sitemap.xml`은 이 저장소의 `_build/build_site.py`가 만듭니다(`_build` 폴더는 사이트 내용이 아님).
-
-1. Agregue un JSON (copie uno existente): noticias con fecha (eventos, lanzamientos, prensa) en `_build/posts/AAAA-MM-DD-tema.json`; guías prácticas en `_build/guides/tema.json`. / 기존 파일을 복사해 새 JSON 추가: 날짜가 중요한 소식(행사, 출시, 보도)은 `_build/posts/`, 두고 읽는 실습 안내서는 `_build/guides/`
-2. `python build_site.py` en `_build/`. / `_build/`에서 실행
-3. Revise `index.html` y la página nueva (`noticias/<slug>/` o `guias/<slug>/`) sin conexión, luego publique. / 오프라인에서 확인 후 게시
-4. Después de publicar, actualice la vista previa en https://developers.facebook.com/tools/debug/ si cambió una noticia. / 게시 후 내용을 고쳤다면 페이스북 공유 디버거에서 다시 가져오기
-
-No se escriben a mano los bloques entre `POSTS:BEGIN` y `POSTS:END`. / `POSTS:BEGIN`~`POSTS:END` 사이는 직접 고치지 않음
+**English.** The ParkLab Korea site in Korean, Spanish and English. Design and behaviour (`engine/`) are kept apart from each chapter's content (`chapter.json`, `content/`, `img/`). To update the site, edit `content/site.json` and run `python build_site.py` in the `engine` folder.

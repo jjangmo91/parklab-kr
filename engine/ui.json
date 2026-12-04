@@ -1,0 +1,102 @@
+{
+  "_": "공통 문구(메뉴, 버튼, 날짜 형식). 모든 지부가 함께 씁니다. 새 언어를 추가하려면 각 항목에 그 언어 코드를 더합니다. 지부마다 다르게 쓰고 싶은 문구는 content/site.json 의 \"ui\" 에 같은 이름으로 적으면 덮어씁니다.",
+  "lang_name": {"ko": "한국어", "es": "Español", "en": "English"},
+  "skip": {"ko": "본문 바로가기", "es": "Saltar al contenido", "en": "Skip to content"},
+  "menu": {"ko": "메뉴", "es": "Menú", "en": "Menu"},
+  "language": {"ko": "언어", "es": "Idioma", "en": "Language"},
+  "nav_home": {"ko": "홈", "es": "Inicio", "en": "Home"},
+  "nav_workshops": {"ko": "워크숍", "es": "Talleres", "en": "Workshops"},
+  "nav_materials": {"ko": "교육자료", "es": "Materiales", "en": "Materials"},
+  "nav_guides": {"ko": "안내서", "es": "Guías", "en": "Guides"},
+  "nav_news": {"ko": "소식", "es": "Noticias", "en": "News"},
+  "nav_tools": {"ko": "도구", "es": "Herramientas", "en": "Tools"},
+  "months": {"es": ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."], "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]},
+  "weekdays": {"ko": ["일", "월", "화", "수", "목", "금", "토"], "es": ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], "en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]},
+  "date": {
+    "ko": "{y}. {m}. {d}.",
+    "es": "{d} {mon} {y}",
+    "en": "{mon} {d}, {y}"
+  },
+  "date_ym": {
+    "ko": "{y}. {m}.",
+    "es": "{mon} {y}",
+    "en": "{mon} {y}"
+  },
+  "date_long": {
+    "ko": "{date} ({wd})",
+    "es": "{wd}, {date}",
+    "en": "{wd}, {date}"
+  },
+  "range": {
+    "ko": "{a} ~ {b}",
+    "es": "{a} a {b}",
+    "en": "{a} – {b}"
+  },
+  "next_badge": {"ko": "다음 워크숍", "es": "Próximo taller", "en": "Next workshop"},
+  "cta_next": {
+    "ko": "다음 워크숍: {date}",
+    "es": "Próximo taller: {date}",
+    "en": "Next workshop: {date}"
+  },
+  "f_date": {"ko": "날짜", "es": "Fecha", "en": "Date"},
+  "f_time": {"ko": "시간", "es": "Hora", "en": "Time"},
+  "f_place": {"ko": "장소", "es": "Lugar", "en": "Place"},
+  "map": {"ko": "지도 보기", "es": "Ver en el mapa", "en": "View on map"},
+  "countdown": {"ko": "남은 시간", "es": "Cuenta regresiva", "en": "Countdown"},
+  "cd_d": {"ko": "일", "es": "días", "en": "days"},
+  "cd_h": {"ko": "시간", "es": "horas", "en": "hours"},
+  "cd_m": {"ko": "분", "es": "min", "en": "min"},
+  "cd_s": {"ko": "초", "es": "seg", "en": "sec"},
+  "minutes": {
+    "ko": "{min}분",
+    "es": "{min} min",
+    "en": "{min} min"
+  },
+  "prep_t": {"ko": "워크숍 전에 준비하세요", "es": "Prepárese antes del taller", "en": "Get ready before the workshop"},
+  "prep_s": {"ko": "필요한 프로그램을 설치하고 실습 자료를 내려받으세요.", "es": "Instale los programas necesarios y descargue los materiales de práctica.", "en": "Install the software you need and download the practice materials."},
+  "prep_btn": {"ko": "다운로드로 이동", "es": "Ir a las descargas", "en": "Go to downloads"},
+  "ws_none": {"ko": "다음 일정은 정해지는 대로 이곳에 알립니다.", "es": "Anunciaremos aquí la próxima fecha en cuanto esté definida.", "en": "The next date will be announced here as soon as it is set."},
+  "mat_event": {
+    "ko": "{date} 워크숍",
+    "es": "Taller del {date}",
+    "en": "Workshop of {date}"
+  },
+  "mat_prep": {"ko": "워크숍 전 준비", "es": "Antes del taller", "en": "Before the workshop"},
+  "mat_guides": {"ko": "실습 교안", "es": "Guías de los talleres", "en": "Practice guides"},
+  "part_n": {
+    "ko": "실습 {n}: {t}",
+    "es": "Taller {n}: {t}",
+    "en": "Session {n}: {t}"
+  },
+  "guide_note": {
+    "ko": "실습 교안, {min}분",
+    "es": "Guía de práctica, {min} min",
+    "en": "Practice guide, {min} min"
+  },
+  "mat_none": {"ko": "교육자료는 준비되는 대로 이곳에 올립니다.", "es": "Publicaremos aquí los materiales en cuanto estén listos.", "en": "Materials will be posted here as soon as they are ready."},
+  "more_guides": {"ko": "안내서 전체 보기", "es": "Ver todas las guías", "en": "See all guides"},
+  "more_news": {"ko": "소식 전체 보기", "es": "Ver todas las noticias", "en": "See all news"},
+  "guides_none": {"ko": "안내서는 준비되는 대로 이곳에 올립니다.", "es": "Publicaremos aquí las guías en cuanto estén listas.", "en": "Guides will be posted here as soon as they are ready."},
+  "news_none": {"ko": "아직 올라온 소식이 없습니다.", "es": "Todavía no hay noticias.", "en": "No news yet."},
+  "photos": {"ko": "활동 사진", "es": "Fotos de las actividades", "en": "Photos of our activities"},
+  "share": {"ko": "공유하기", "es": "Compartir", "en": "Share"},
+  "copy": {"ko": "링크 복사", "es": "Copiar enlace", "en": "Copy link"},
+  "copied": {"ko": "링크를 복사했습니다", "es": "Enlace copiado", "en": "Link copied"},
+  "links": {"ko": "관련 링크", "es": "Enlaces", "en": "Links"},
+  "back_news": {"ko": "소식 전체 보기", "es": "Todas las noticias", "en": "All news"},
+  "back_guides": {"ko": "안내서 전체 보기", "es": "Todas las guías", "en": "All guides"},
+  "cite": {"ko": "인용 방법", "es": "Cómo citar", "en": "How to cite"},
+  "steps": {"ko": "할 수 있는 일", "es": "Qué puede hacer", "en": "What you can do"},
+  "share_page": {"ko": "공유용 페이지", "es": "Página para compartir", "en": "Page to share"},
+  "ws_title": {"ko": "다음 워크숍과 지난 워크숍", "es": "Próximo taller y talleres anteriores", "en": "Upcoming and past workshops"},
+  "mat_eyebrow": {"ko": "열린 교육자료", "es": "Recursos educativos abiertos", "en": "Open educational resources"},
+  "mat_title": {"ko": "교안과 데이터는 여기서 내려받으세요", "es": "Descargue aquí las guías y los datos", "en": "Download guides and data here"},
+  "mat_body": {"ko": "워크숍에 필요한 교안과 데이터를 이 페이지에 모아 둡니다.", "es": "En esta página reunimos las guías y los datos de los talleres.", "en": "This page gathers the guides and data used in our workshops."},
+  "guides_title": {"ko": "단계별로 따라 하는 안내서", "es": "Aprenda paso a paso", "en": "Learn step by step"},
+  "guides_body": {"ko": "공개 데이터와 오픈소스 도구를 현장 업무에 쓰는 방법을 정리한 실습 안내서입니다.", "es": "Guías prácticas sobre datos abiertos y herramientas libres para el trabajo de campo.", "en": "Hands-on guides to using open data and open-source tools in field work."},
+  "news_title": {"ko": "새 소식", "es": "Novedades", "en": "What's new"},
+  "news_body": {"ko": "소식을 열어 읽고, 링크로 공유해 보세요.", "es": "Abra una noticia para leerla y compartirla.", "en": "Open a story to read and share it."},
+  "latest_eyebrow": {"ko": "안내서와 소식", "es": "Guías y noticias", "en": "Guides and news"},
+  "latest_title": {"ko": "최신 글", "es": "Lo más reciente", "en": "Latest posts"},
+  "partners_eyebrow": {"ko": "협력기관", "es": "Con la colaboración de", "en": "In collaboration with"}
+}

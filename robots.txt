@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /_build/
+Disallow: /engine/
+Disallow: /content/
 
-Sitemap: https://parklabdr.org/sitemap.xml
+Sitemap: https://parklabkr.org/sitemap.xml

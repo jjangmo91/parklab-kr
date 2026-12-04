@@ -1,0 +1,36 @@
+{
+  "_": "지부 설정. 지부 이름, 주소, 언어 목록처럼 사이트 전체에 걸친 값만 둡니다. 글과 사진은 content/site.json 에 있습니다.",
+
+  "id": "kr",
+  "brand": "ParkLab",
+  "short": "ParkLab KR",
+  "name": {"ko": "파크랩 한국", "es": "ParkLab Corea", "en": "ParkLab Korea"},
+  "country": {"ko": "한국", "es": "Corea", "en": "Korea"},
+
+  "langs": ["ko", "es", "en"],
+  "locales": {"ko": "ko_KR", "es": "es_ES", "en": "en_US"},
+
+  "domain": "parklabkr.org",
+  "base_url": "https://parklabkr.org",
+  "cname": false,
+
+  "tz": "+09:00",
+  "year": 2026,
+  "storage_key": "parklab-kr-lang",
+
+  "logo": "img/lg/sticker.png",
+  "mark": "img/lg/mark.png",
+  "flags": [
+    {"img": "img/lg/flag_kr.png", "alt": {"ko": "태극기", "es": "Bandera de Corea", "en": "Flag of Korea"}}
+  ],
+
+  "sections": {
+    "home": "home",
+    "workshops": "activities",
+    "materials": "materials",
+    "guides": "guides",
+    "news": "news",
+    "tools": "tools"
+  },
+  "aliases": {}
+}
