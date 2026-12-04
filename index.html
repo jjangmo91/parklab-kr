@@ -94,21 +94,6 @@
  "tools": [],
  "news": [
   {
-   "slug": "2026-12-03-batimetria-allen-coral-atlas-qgis",
-   "date": "2026-12-03",
-   "tag": "QGIS",
-   "img": "img/news/2026-12-03-batimetria-allen-coral-atlas-qgis-og-es.jpg",
-   "imgKo": "img/news/2026-12-03-batimetria-allen-coral-atlas-qgis-og-ko.jpg",
-   "es": {
-    "t": "Batimetría costera de Allen Coral Atlas: cómo descargarla y verla en QGIS",
-    "s": "Descargue en pocos minutos la profundidad de las aguas someras de la costa que le interesa y véala en QGIS sobre una imagen satelital."
-   },
-   "ko": {
-    "t": "Allen Coral Atlas 연안 수심 자료: 내려받아 QGIS에서 보는 방법",
-    "s": "관심 있는 연안의 얕은 바다 수심을 몇 분 만에 내려받아, QGIS에서 위성지도 위에 겹쳐 봅니다."
-   }
-  },
-  {
    "slug": "2026-10-31-conozca-qmaxent",
    "date": "2026-10-31",
    "tag": "QMaxent",
@@ -121,6 +106,23 @@
    "ko": {
     "t": "QMaxent를 소개합니다: QGIS에서 하는 종분포모델링",
     "s": "종의 서식적합도 지도를 단계별로 만들고, 현장에서 어디를 조사할지 고르는 무료 QGIS 플러그인"
+   }
+  }
+ ],
+ "guides": [
+  {
+   "slug": "batimetria-allen-coral-atlas-qgis",
+   "date": "2026-12-03",
+   "tag": "QGIS",
+   "img": "img/guias/batimetria-allen-coral-atlas-qgis-og-es.jpg",
+   "imgKo": "img/guias/batimetria-allen-coral-atlas-qgis-og-ko.jpg",
+   "es": {
+    "t": "Batimetría costera de Allen Coral Atlas: cómo descargarla y verla en QGIS",
+    "s": "Descargue en pocos minutos la profundidad de las aguas someras de la costa que le interesa y véala en QGIS sobre una imagen satelital."
+   },
+   "ko": {
+    "t": "Allen Coral Atlas 연안 수심 자료: 내려받아 QGIS에서 보는 방법",
+    "s": "관심 있는 연안의 얕은 바다 수심을 몇 분 만에 내려받아, QGIS에서 위성지도 위에 겹쳐 봅니다."
    }
   }
  ]
@@ -417,6 +419,7 @@ footer .small{font-size:.8rem}
       <li><a href="#inicio" data-view="inicio"><span lang="es">Inicio</span><span lang="ko">홈</span></a></li>
       <li><a href="#talleres" data-view="talleres"><span lang="es">Talleres</span><span lang="ko">워크숍</span></a></li>
       <li><a href="#materiales" data-view="materiales"><span lang="es">Materiales</span><span lang="ko">교육자료</span></a></li>
+      <li><a href="#guias" data-view="guias"><span lang="es">Guías</span><span lang="ko">안내서</span></a></li>
       <li><a href="#noticias" data-view="noticias"><span lang="es">Noticias</span><span lang="ko">소식</span></a></li>
     </ul>
   </nav>
@@ -518,11 +521,11 @@ footer .small{font-size:.8rem}
   <section class="latest" id="latest-wrap">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="eyebrow"><span lang="es">Noticias</span><span lang="ko">소식</span></p>
-        <h2><span lang="es">Lo más reciente de ParkLab DR</span><span lang="ko">ParkLab DR 최신 소식</span></h2>
+        <p class="eyebrow"><span lang="es">Guías y noticias</span><span lang="ko">안내서와 소식</span></p>
+        <h2><span lang="es">Lo más reciente de ParkLab DR</span><span lang="ko">ParkLab DR 최신 글</span></h2>
       </div>
       <div class="newsgrid" id="latest"></div>
-      <p style="margin-top:18px"><a class="tmore" href="#noticias"><span lang="es">Ver todas las noticias &rarr;</span><span lang="ko">소식 전체 보기 &rarr;</span></a></p>
+      <p style="margin-top:18px"><a class="tmore" href="#guias"><span lang="es">Ver todas las guías &rarr;</span><span lang="ko">안내서 전체 보기 &rarr;</span></a> &nbsp; <a class="tmore" href="#noticias"><span lang="es">Ver todas las noticias &rarr;</span><span lang="ko">소식 전체 보기 &rarr;</span></a></p>
     </div>
   </section>
 
@@ -582,6 +585,20 @@ footer .small{font-size:.8rem}
         </a>
         <div class="path">Documentación › Publicaciones › Educación y Divulgación</div>
       </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ GUIAS ============ -->
+<main id="guias" data-page="guias" hidden>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span lang="es">Guías</span><span lang="ko">안내서</span></p>
+        <h2><span lang="es">Aprenda paso a paso</span><span lang="ko">단계별로 따라 하는 안내서</span></h2>
+        <p class="muted"><span lang="es">Guías prácticas sobre datos abiertos y QGIS para el trabajo en áreas protegidas.</span><span lang="ko">보호지역 업무에 쓰는 공개 데이터와 QGIS 실습 안내서입니다.</span></p>
+      </div>
+      <div class="newsgrid" id="guides-list"></div>
     </div>
   </section>
 </main>
@@ -692,14 +709,17 @@ footer .small{font-size:.8rem}
       '<p class="dlnote">'+bi(m.note?m.note.es:'Datos del SINIA (MMARN), Allen Coral Atlas (CC BY 4.0) y GBIF.org. Uso educativo, no comercial.',m.note?m.note.ko:'SINIA(환경부), Allen Coral Atlas(CC BY 4.0), GBIF.org 자료. 비영리 교육용')+'</p></div>'}).join('');
 
   // news and tools (generated list in #site-posts; each item has its own static page)
-  var PE=document.getElementById('site-posts'), P=PE?JSON.parse(PE.textContent):{tools:[],news:[]};
+  var PE=document.getElementById('site-posts'), P=PE?JSON.parse(PE.textContent):{tools:[],news:[],guides:[]};P.guides=P.guides||[];
   function koq(){return root.getAttribute('data-l')==='ko'}
-  function ncard(n){var d=fd(n.date);
-    return '<a class="ncard rv" data-slug="'+esc(n.slug)+'" href="noticias/'+esc(n.slug)+'/"><img src="'+esc(n.img)+'" data-es="'+esc(n.img)+'" data-ko="'+esc(n.imgKo||n.img)+'" alt="">'+
+  function ncard(n,dir){var d=fd(n.date);dir=dir||'noticias';
+    return '<a class="ncard rv" data-dir="'+dir+'" data-slug="'+esc(n.slug)+'" href="'+dir+'/'+esc(n.slug)+'/"><img src="'+esc(n.img)+'" data-es="'+esc(n.img)+'" data-ko="'+esc(n.imgKo||n.img)+'" alt="">'+
       '<span class="tx"><span class="hd"><span class="tg">'+esc(n.tag)+'</span><time datetime="'+n.date+'">'+bi(d.es,d.ko)+'</time></span><b>'+bi(n.es.t,n.ko.t)+'</b><small>'+bi(n.es.s,n.ko.s)+'</small></span></a>'}
-  document.getElementById('news-list').innerHTML=P.news.map(ncard).join('');
-  document.getElementById('latest').innerHTML=P.news.slice(0,3).map(ncard).join('');
-  if(!P.news.length)document.getElementById('latest-wrap').hidden=true;
+  function gcard(n){return ncard(n,'guias')}
+  document.getElementById('news-list').innerHTML=P.news.map(function(n){return ncard(n)}).join('');
+  document.getElementById('guides-list').innerHTML=P.guides.map(gcard).join('');
+  var recent=P.news.map(function(n){return [n,'noticias']}).concat(P.guides.map(function(n){return [n,'guias']})).sort(function(a,b){return a[0].date<b[0].date?1:-1}).slice(0,3);
+  document.getElementById('latest').innerHTML=recent.map(function(r){return ncard(r[0],r[1])}).join('');
+  if(!recent.length)document.getElementById('latest-wrap').hidden=true;
   var TL=document.getElementById('tools-list');  // tools view is switched off for now; data and code kept for later
   if(TL)TL.innerHTML=P.tools.map(function(t){
     return '<article class="toolbox st" id="'+esc(t.slug)+'"><img src="'+esc(t.img)+'" alt=""><div class="tx">'+
@@ -711,7 +731,7 @@ footer .small{font-size:.8rem}
       (t.cite?'<p class="cite">'+esc(t.cite)+'</p>':'')+
       '<a class="tmore" data-tool="'+esc(t.slug)+'" href="herramientas/'+esc(t.slug)+'/">'+bi('Página para compartir →','공유용 페이지 →')+'</a></div></article>'}).join('');
   function langLinks(){var k=koq(),f=location.protocol==='file:'?'index.html':'';  // opened from disk: point at the file itself
-    document.querySelectorAll('a.ncard').forEach(function(a){a.href='noticias/'+a.dataset.slug+'/'+(k?'ko/':'')+f;var im=a.querySelector('img');im.src=k?im.dataset.ko:im.dataset.es});
+    document.querySelectorAll('a.ncard').forEach(function(a){a.href=a.dataset.dir+'/'+a.dataset.slug+'/'+(k?'ko/':'')+f;var im=a.querySelector('img');im.src=k?im.dataset.ko:im.dataset.es});
     document.querySelectorAll('a[data-tool]').forEach(function(a){a.href='herramientas/'+a.dataset.tool+'/'+(k?'ko/':'')+f})}
 
   // reveal + counters
@@ -731,7 +751,7 @@ footer .small{font-size:.8rem}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
 
   // views
-  var pages=['inicio','talleres','materiales','noticias'];
+  var pages=['inicio','talleres','materiales','guias','noticias'];
   function show(){var h=decodeURIComponent(location.hash.replace('#','')),seg=h.split('/'),tgt=null;
     if(seg[0]==='descargas'){h='materiales';tgt=mats[0]?mats[0].id:'mat-dl'}  // old shared links: latest materials
     else if(seg[0]==='materiales'&&seg[1]){h='materiales';tgt=seg[1]+(seg[2]?'-'+seg[2]:'')}

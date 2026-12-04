@@ -1,17 +1,20 @@
 """ParkLab DR site builder: posts (Noticias) and tools (Herramientas).
 
 Usage (from this folder):  python build_site.py
-  - reads posts/*.json and tools/*.json
+  - reads posts/*.json (Noticias), guides/*.json (Guías) and tools/*.json
   - writes share cards (img/news, img/tools), one static page per post and tool
-    (Spanish at /noticias/<slug>/, Korean at /noticias/<slug>/ko/), the news and
-    tools lists inside index.html, and sitemap.xml
+    (Spanish at /noticias/<slug>/ or /guias/<slug>/, Korean under /ko/), the news,
+    guides and tools lists inside index.html, and sitemap.xml
 Requires Pillow and the Noto Sans CJK fonts (path below).
 
 Share cards that already exist are kept as they are; run
   python build_site.py --cards
 to draw them again (after changing a title, tag or cover).
 
-Body syntax of a post (each item of "body" is one string):
+Noticias are dated news (events, releases, press). Guías are how-to articles that
+stay useful over time. Both use the same fields.
+
+Body syntax of a post or guide (each item of "body" is one string):
   "text"                a paragraph (http/https addresses become links)
   "- text"              a list item (consecutive items form one list)
   "## text"             a section heading
@@ -40,10 +43,10 @@ LINK_ICON = "M10.6 13.4a1 1 0 0 1 0-1.4l3.8-3.8a3 3 0 0 1 4.2 4.2l-2.1 2.1a1 1 0
 def svg(path): return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>' % path
 TEAL, LIME, INK = (15, 76, 70), (140, 198, 63), (16, 48, 42)
 MES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."]
-LABEL = {"es": {"news": "Noticias", "tools": "Herramientas", "home": "Inicio", "talleres": "Talleres", "materiales": "Materiales",
+LABEL = {"es": {"news": "Noticias", "guides": "Guías", "back_g": "Todas las guías", "tools": "Herramientas", "home": "Inicio", "talleres": "Talleres", "materiales": "Materiales",
                 "share": "Compartir", "copy": "Copiar enlace", "copied": "Enlace copiado", "ig": "Imagen para Instagram",
                 "links": "Enlaces", "back": "Todas las noticias", "other": "한국어", "cite": "Cómo citar", "steps": "Qué puede hacer"},
-         "ko": {"news": "소식", "tools": "도구", "home": "홈", "talleres": "워크숍", "materiales": "교육자료",
+         "ko": {"news": "소식", "guides": "안내서", "back_g": "안내서 전체 보기", "tools": "도구", "home": "홈", "talleres": "워크숍", "materiales": "교육자료",
                 "share": "공유하기", "copy": "링크 복사", "copied": "링크를 복사했습니다", "ig": "인스타그램용 이미지",
                 "links": "관련 링크", "back": "소식 전체 보기", "other": "Español", "cite": "인용 방법", "steps": "할 수 있는 일"}}
 
@@ -173,8 +176,8 @@ article p{overflow-wrap:anywhere}
 def page(lang, kind, slug, title, desc, img_rel, body_html, alt_url, url, date=None, tag=None, css=""):
     L = LABEL[lang]
     pre = "../../" if lang == "es" else "../../../"
-    on = "noticias" if kind == "news" else "herramientas"
-    navs = [("inicio", L["home"]), ("talleres", L["talleres"]), ("materiales", L["materiales"]), ("noticias", L["news"])]
+    on = {"news": "noticias", "guide": "guias"}.get(kind, "herramientas")
+    navs = [("inicio", L["home"]), ("talleres", L["talleres"]), ("materiales", L["materiales"]), ("guias", L["guides"]), ("noticias", L["news"])]
     q = "?es" if lang == "es" else "?ko"
     on_attr = ' class="on"'
     nav = "".join('<li><a href="%sindex.html%s#%s"%s>%s</a></li>' % (pre, q, k, on_attr if k == on else "", esc(v)) for k, v in navs)
@@ -217,7 +220,7 @@ def page(lang, kind, slug, title, desc, img_rel, body_html, alt_url, url, date=N
 <a class="li" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" aria-label="LinkedIn" title="LinkedIn">{svg(ICONS['linkedin'])}</a>
 <button type="button" class="cp" id="copy" data-url="{url}" aria-label="{esc(L['copy'])}" title="{esc(L['copy'])}">{svg(LINK_ICON)}</button>
 </div><p id="ok" aria-live="polite"></p>
-{f'<a class="back" href="{pre}index.html{q}#noticias">&larr; {esc(L["back"])}</a>' if kind=='news' else ''}
+{f'<a class="back" href="{pre}index.html{q}#{on}">&larr; {esc(L["back"] if kind=="news" else L["back_g"])}</a>' if kind in ('news', 'guide') else ''}
 </article></main>
 <footer><div class="wrap">© 2026 ParkLab República Dominicana</div></footer>
 <script>try{{localStorage.setItem('parklab-lang','{lang}')}}catch(e){{}}</script>
@@ -276,28 +279,32 @@ def build():
     posts = sorted((json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(HERE, "posts", "*.json"))),
                    key=lambda p: p["date"], reverse=True)
     tools = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(HERE, "tools", "*.json")))]
-    news_list, tool_list, urls = [], [], []
-    for p in posts:
-        s = p["slug"]
-        figs = os.path.join(HERE, "src", s)  # figures used inside the body
-        if os.path.isdir(figs):
-            os.makedirs(os.path.join(SITE, "img/news", s), exist_ok=True)
-            for f in sorted(os.listdir(figs)): shutil.copyfile(os.path.join(figs, f), os.path.join(SITE, "img/news", s, f))
-        for lang in ("es", "ko"):
-            c = p[lang]
-            for kind, size in (("og", (1200, 630)), ("ig", (1080, 1080))):
-                out = os.path.join(SITE, f"img/news/{s}-{kind}-{lang}.jpg")
-                if REDRAW or not os.path.exists(out): card(p["cover"], c["t"], p["tag"], out, size)
-            url = f"{BASE}/noticias/{s}/" + ("" if lang == "es" else "ko/")
-            alt = f"{BASE}/noticias/{s}/" + ("ko/" if lang == "es" else "")
-            pre = "../../" if lang == "es" else "../../../"
-            body, rich = body_html(c["body"], f"{pre}img/news/{s}/")
-            html_ = page(lang, "news", s, c["t"], c["s"], f"img/news/{s}-og-{lang}.jpg",
-                         body + links_html(p.get("links"), lang), alt, url, p["date"], p["tag"], RICH_CSS if rich else "")
-            write(os.path.join(SITE, "noticias", s, *([] if lang == "es" else ["ko"]), "index.html"), html_)
-            urls.append((url, p["date"]))
-        news_list.append({"slug": s, "date": p["date"], "tag": p["tag"], "img": f"img/news/{s}-og-es.jpg", "imgKo": f"img/news/{s}-og-ko.jpg",
-                          "es": {"t": p["es"]["t"], "s": p["es"]["s"]}, "ko": {"t": p["ko"]["t"], "s": p["ko"]["s"]}})
+    guides = sorted((json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(HERE, "guides", "*.json"))),
+                    key=lambda p: p["date"], reverse=True)
+    news_list, guide_list, tool_list, urls = [], [], [], []
+    for kind, items, sec, lst in (("news", posts, "noticias", news_list), ("guide", guides, "guias", guide_list)):
+        img_dir = "img/news" if kind == "news" else "img/guias"
+        for p in items:
+            s = p["slug"]
+            figs = os.path.join(HERE, "src", s)  # figures used inside the body
+            if os.path.isdir(figs):
+                os.makedirs(os.path.join(SITE, img_dir, s), exist_ok=True)
+                for f in sorted(os.listdir(figs)): shutil.copyfile(os.path.join(figs, f), os.path.join(SITE, img_dir, s, f))
+            for lang in ("es", "ko"):
+                c = p[lang]
+                for ck, size in (("og", (1200, 630)), ("ig", (1080, 1080))):
+                    out = os.path.join(SITE, f"{img_dir}/{s}-{ck}-{lang}.jpg")
+                    if REDRAW or not os.path.exists(out): card(p["cover"], c["t"], p["tag"], out, size)
+                url = f"{BASE}/{sec}/{s}/" + ("" if lang == "es" else "ko/")
+                alt = f"{BASE}/{sec}/{s}/" + ("ko/" if lang == "es" else "")
+                pre = "../../" if lang == "es" else "../../../"
+                body, rich = body_html(c["body"], f"{pre}{img_dir}/{s}/")
+                html_ = page(lang, kind, s, c["t"], c["s"], f"{img_dir}/{s}-og-{lang}.jpg",
+                             body + links_html(p.get("links"), lang), alt, url, p["date"], p["tag"], RICH_CSS if rich else "")
+                write(os.path.join(SITE, sec, s, *([] if lang == "es" else ["ko"]), "index.html"), html_)
+                urls.append((url, p["date"]))
+            lst.append({"slug": s, "date": p["date"], "tag": p["tag"], "img": f"{img_dir}/{s}-og-es.jpg", "imgKo": f"{img_dir}/{s}-og-ko.jpg",
+                        "es": {"t": p["es"]["t"], "s": p["es"]["s"]}, "ko": {"t": p["ko"]["t"], "s": p["ko"]["s"]}})
     for t in tools:
         s = t["slug"]
         for src in ("cover", "logo"):
@@ -330,7 +337,7 @@ def build():
     idx = os.path.join(SITE, "index.html")
     s = open(idx, encoding="utf-8").read()
     block = ('<script id="site-posts" type="application/json">\n' +
-             json.dumps({"tools": tool_list, "news": news_list}, ensure_ascii=False, indent=1) + "\n</script>")
+             json.dumps({"tools": tool_list, "news": news_list, "guides": guide_list}, ensure_ascii=False, indent=1) + "\n</script>")
     s, n = re.subn(r"<!-- POSTS:BEGIN.*?POSTS:END -->",
                    "<!-- POSTS:BEGIN (generated by _build/build_site.py, do not edit by hand) -->\n" + block + "\n<!-- POSTS:END -->",
                    s, flags=re.S)
@@ -342,7 +349,7 @@ def build():
     sm += [f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in urls]
     sm.append("</urlset>")
     write(os.path.join(SITE, "sitemap.xml"), "\n".join(sm) + "\n")
-    print(f"built {len(posts)} posts, {len(tools)} tools")
+    print(f"built {len(posts)} posts, {len(guides)} guides, {len(tools)} tools")
 
 if __name__ == "__main__":
     build()
