@@ -6,7 +6,7 @@
 
 Put the original photos, as they come from the camera or phone, into the sub-folders:
 
-  1_hero        first screen, large slideshow     4 photos, landscape
+  1_hero        first screen, large slideshow     4 to 6 photos, landscape
   2_strip       moving photo ribbon               about 10 photos, landscape
   3_about       next to the introduction          1 photo, landscape
   4_activities  one sub-folder per activity       4 photos each, landscape (folder name starts with the activity id)
@@ -35,7 +35,7 @@ try:
 except Exception:
     pillow_heif = None
 
-SLOTS = [("1_hero", "첫 화면 큰 사진 4장 (가로)"), ("2_strip", "흘러가는 사진 띠 10장 안팎 (가로)"), ("3_about", "소개 글 옆 사진 1장 (가로)"),
+SLOTS = [("1_hero", "첫 화면 큰 사진 4~6장 (가로)"), ("2_strip", "흘러가는 사진 띠 10장 안팎 (가로)"), ("3_about", "소개 글 옆 사진 1장 (가로)"),
          ("4_activities", "활동별 폴더에 4장씩 (가로)"), ("5_people", "프로필 사진. 파일 이름을 사람 key로 (예: seong.jpg)"),
          ("6_partners", "기관 로고"), ("7_share", "링크 공유 미리보기에 쓸 대표 사진 1장 (가로)"), ("8_logo", "지부 로고 (선택): logo.png, mark.png")]
 
