@@ -12,7 +12,7 @@
 
   "domain": "parklabkr.org",
   "base_url": "https://parklabkr.org",
-  "cname": false,
+  "cname": true,
 
   "tz": "+09:00",
   "year": 2026,
