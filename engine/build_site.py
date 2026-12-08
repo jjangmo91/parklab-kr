@@ -106,10 +106,11 @@ def wrap(draw, text, fnt, width):
     if cur: lines.append(cur)
     return lines
 
-def cover(img, W, H):
+def cover(img, W, H, by=0.5):
+    """fill W x H, cutting what does not fit; by < 0.5 keeps more of the top (faces)"""
     s = max(W / img.width, H / img.height)
     img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
-    x0, y0 = (img.width - W) // 2, (img.height - H) // 2
+    x0, y0 = (img.width - W) // 2, round((img.height - H) * by)
     return img.crop((x0, y0, x0 + W, y0 + H))
 
 def logo_plate(size):
@@ -154,40 +155,42 @@ def card(src, title, tag, out, size):
     img.convert("RGB").save(out, quality=88, optimize=True)
 
 def make_og():
-    """img/og.jpg: the picture shown when the home page is shared (1200 x 630)"""
+    """img/og.jpg: the picture shown when the home page is shared in a chat or on social media (1200 x 630).
+    Chat apps cut it to about 2:1, some to a square from the centre, so the words sit in the middle,
+    large enough to read in a small preview. The photo fills the frame; a shade at the bottom carries the words."""
     M = S.get("meta", {}); out = os.path.join(SITE, M.get("og_image", "img/og.jpg"))
     if os.path.exists(out) and "--og" not in sys.argv: return
-    W, H = 1200, 630
+    W, H = 1200, 630; DEEP = (8, 44, 40)
     img = Image.new("RGBA", (W, H), TEAL + (255,))
     photo = os.path.join(SITE, M.get("og_photo", ""))
     if M.get("og_photo") and os.path.exists(photo):
-        pw = 700
-        ph = cover(Image.open(photo).convert("RGB"), pw, H).convert("RGBA")
-        fade = Image.new("L", (pw, 1))
-        for x in range(pw): fade.putpixel((x, 0), int(255 * min(1, x / 240) ** 1.2 * 0.92))
-        ph.putalpha(fade.resize((pw, H)))
-        img.alpha_composite(ph, (W - pw, 0))
-    d = ImageDraw.Draw(img); x = 72
-    img.alpha_composite(logo_plate(112), (x, 60))
-    fx = x + 132
+        img = cover(Image.open(photo).convert("RGB"), W, H, M.get("og_photo_y", 0.3)).convert("RGBA")
+        img.alpha_composite(Image.new("RGBA", (W, H), TEAL + (28,)))
+        g = Image.new("L", (1, H))
+        for y in range(H):
+            t = min(1, max(0, (y - H * 0.40) / (H * 0.32))); g.putpixel((0, y), int(255 * 0.95 * t ** 1.3))
+        shade = Image.new("RGBA", (W, H), DEEP + (255,)); shade.putalpha(g.resize((W, H))); img.alpha_composite(shade)
+    d = ImageDraw.Draw(img)
+    img.alpha_composite(logo_plate(104), (44, 36))
+    fx = 44 + 104 + 14
     for f in CH.get("flags", []):
-        fl = Image.open(os.path.join(SITE, f["img"])).convert("RGBA").resize((54, 36), Image.LANCZOS)
-        d.rounded_rectangle([fx - 2, 96, fx + 55, 96 + 39], radius=5, fill=(255, 255, 255, 255))
-        img.alpha_composite(fl, (fx, 98)); fx += 66
-    title = M.get("og_title") or [CH["brand"], pick(CH["country"], "en")]
-    ft = font(F_BLACK, 64); y = 208
-    for ln in title:
-        d.text((x, y), ln, font=ft, fill=(255, 255, 255)); y += 76
-    d.rounded_rectangle([x, y + 22, x + 72, y + 28], radius=3, fill=LIME)
-    fr = font(F_REG, 28); y += 52
-    for ln in wrap(d, pick(M.get("og_tagline", ""), DEF), fr, 540)[:3]:
-        d.text((x, y), ln, font=fr, fill=(231, 243, 239)); y += 40
-    if M.get("og_tags"):
-        fb = font(F_BOLD, 22); tx = x
-        for chx in M["og_tags"]:  # letter-spaced
-            d.text((tx, 556), chx, font=fb, fill=LIME); tx += d.textlength(chx, font=fb) + 2.5
+        fl = Image.open(os.path.join(SITE, f["img"])).convert("RGBA").resize((51, 34), Image.LANCZOS)
+        d.rounded_rectangle([fx - 2, 69, fx + 52, 69 + 37], radius=5, fill=(255, 255, 255, 255))
+        img.alpha_composite(fl, (fx, 71)); fx += 63
+    label = pick(M.get("og_label", ""), DEF) or f'{CH["brand"]} {pick(CH["country"], "en")}'.upper()
+    head = pick(M.get("og_headline", "") or M.get("og_tagline", ""), DEF)
+    sub = pick(M.get("og_sub", ""), DEF)
+    fl_, fh, fs = font(F_BOLD, 25), font(F_BLACK, 84), font(F_REG, 27)
+    while d.textlength(head, font=fh) > 640 and fh.size > 44: fh = font(F_BLACK, fh.size - 4)  # stays whole in a centre square
+    gap = 3; lw = sum(d.textlength(c, font=fl_) + gap for c in label) - gap
+    y = 414; x = (W - lw) / 2
+    for c in label:  # letter-spaced
+        d.text((x, y), c, font=fl_, fill=LIME); x += d.textlength(c, font=fl_) + gap
+    y += 42
+    d.text(((W - d.textlength(head, font=fh)) / 2, y), head, font=fh, fill=(255, 255, 255)); y += fh.size + 30
+    if sub: d.text(((W - d.textlength(sub, font=fs)) / 2, y), sub, font=fs, fill=(214, 233, 227))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    img.convert("RGB").save(out, quality=88, optimize=True)
+    img.convert("RGB").save(out, quality=90, optimize=True)
 
 # ---------------------------------------------------------------- page template (posts, guides, tools)
 CSS = """
@@ -443,6 +446,7 @@ def build_index(post_lists):
     todos = []
     site = strip_todo(S, found=todos)
     meta = site.get("meta", {}); later = site.get("later")
+    meta.setdefault("share_title", meta.get("title", "")); meta.setdefault("share_description", meta.get("description", ""))
     data = {k: v for k, v in site.items() if k not in ("text", "ui")}
     cfg = {"langs": LANGS, "sections": SEC, "tz": CH.get("tz", "Z"), "aliases": CH.get("aliases", {}), "storage_key": CH["storage_key"]}
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()

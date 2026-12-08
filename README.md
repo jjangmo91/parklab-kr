@@ -59,6 +59,18 @@ python build_site.py
 
 사진이 아직 없는 자리는 `python photos.py --placeholders`가 자리 표시 그림으로 채웁니다.
 
+## 링크를 공유했을 때 나오는 미리보기
+
+카카오톡이나 메신저에 주소를 붙이면 나오는 그림(`img/og.jpg`)과 글은 `content/site.json`의 `meta`에서 정합니다.
+
+| 항목 | 무엇 |
+|---|---|
+| `share_description` | 미리보기 카드의 설명 글. 없으면 `description`을 씁니다. 카드 제목은 `title`입니다 |
+| `og_label`, `og_headline`, `og_sub` | 그림 안의 작은 이름표, 큰 글, 아랫줄 |
+| `og_photo_y` | 사진을 위아래 어디에 맞출지 (0 = 위, 1 = 아래, 기본 0.3) |
+
+사진은 `7_share` 폴더의 사진을 씁니다. 글이나 사진을 바꾼 뒤 `python build_site.py --og`를 실행하면 그림을 다시 그립니다. 메신저는 한 번 가져온 미리보기를 한동안 기억하므로, 바꾼 것이 바로 보이지 않을 수 있습니다.
+
 ## 소식과 안내서를 올리는 방법
 
 날짜가 중요한 소식(행사, 출시, 보도)은 `content/posts/AAAA-MM-DD-주제.json`, 두고 읽는 실습 안내서는 `content/guides/주제.json`으로 추가하고 `python build_site.py`를 실행합니다. 글마다 언어별 페이지와 공유용 이미지(1200 × 630, 1080 × 1080)가 만들어집니다. 항목과 본문 쓰는 법은 `engine/build_site.py` 맨 위에 있습니다.

@@ -121,7 +121,8 @@ def run(root):
     if share:
         im = open_upright(share[0])
         if im is not None:
-            fit_cover(im, (1400, 1260), os.path.join(SITE, "img/ph/og-photo.jpg"))
+            # keep the whole photo (only make it smaller); build_site.py frames it for the preview
+            fit_cover(im, (2400, round(2400 * im.height / im.width)), os.path.join(SITE, "img/ph/og-photo.jpg"))
             site.setdefault("meta", {})["og_photo"] = "img/ph/og-photo.jpg"
             og = os.path.join(SITE, site["meta"].get("og_image", "img/og.jpg"))
             if os.path.exists(og): os.remove(og)  # build_site.py draws it again with the new photo

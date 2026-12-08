@@ -18,7 +18,23 @@
       "es": "Una comunidad abierta de datos, ciencia y áreas protegidas",
       "en": "An open community for data, science and protected areas"
     },
-    "og_tags": "QGIS | PYTHON | DEEP LEARNING"
+    "share_description": {
+      "ko": "생태·공간정보·데이터·딥러닝을 함께 공부하는 비영리 교육 이니셔티브",
+      "es": "Una iniciativa educativa sin fines de lucro para estudiar juntos ecología, información geográfica, datos y deep learning",
+      "en": "A non-profit educational initiative for studying ecology, geospatial information, data and deep learning together"
+    },
+    "og_label": "PARKLAB KOREA · 파크랩 한국",
+    "og_headline": {
+      "ko": "데이터로 함께 배워요",
+      "es": "¡Aprendamos juntos con datos!",
+      "en": "Let's learn together with data"
+    },
+    "og_sub": {
+      "ko": "온라인 스터디 · 기술 워크숍 · 오픈사이언스 컨퍼런스",
+      "es": "Estudio en línea · Talleres técnicos · Conferencia de Ciencia Abierta",
+      "en": "Online study · Technical workshops · Open Science Conference"
+    },
+    "og_photo_y": 0.25
   },
   "ui": {
     "nav_workshops": {
