@@ -12,7 +12,7 @@
       "en": "ParkLab is a non-profit educational initiative. We study ecology, geospatial information, data and deep learning together through online study sessions and technical workshops."
     },
     "og_image": "img/og.jpg",
-    "og_photo": "img/ph/og-photo.jpg",
+    "og_style": "logo",
     "og_tagline": {
       "ko": "데이터, 과학, 보호지역을 위한 열린 공동체",
       "es": "Una comunidad abierta de datos, ciencia y áreas protegidas",
@@ -33,8 +33,7 @@
       "ko": "온라인 스터디 · 기술 워크숍 · 오픈사이언스 컨퍼런스",
       "es": "Estudio en línea · Talleres técnicos · Conferencia de Ciencia Abierta",
       "en": "Online study · Technical workshops · Open Science Conference"
-    },
-    "og_photo_y": 0.25
+    }
   },
   "ui": {
     "nav_workshops": {

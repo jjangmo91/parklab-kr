@@ -30,9 +30,9 @@ Body syntax of a post or guide (each item of "body" is one string):
 
 Requires Python 3.9+, Pillow and the Noto Sans CJK fonts (PARKLAB_FONTS = folder of the fonts).
 """
-import json, os, glob, html, re, sys, datetime, shutil
+import json, os, glob, html, re, sys, datetime, shutil, math
 from urllib.parse import quote
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(HERE, ".."))
@@ -113,12 +113,13 @@ def cover(img, W, H, by=0.5):
     x0, y0 = (img.width - W) // 2, round((img.height - H) * by)
     return img.crop((x0, y0, x0 + W, y0 + H))
 
-def logo_plate(size):
+def logo_plate(size, alpha=240):
     """the chapter logo on a white round plate"""
-    plate = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(plate).ellipse([0, 0, size - 1, size - 1], fill=(255, 255, 255, 240))
+    k = 4; plate = Image.new("RGBA", (size * k, size * k), (0, 0, 0, 0))
+    ImageDraw.Draw(plate).ellipse([0, 0, size * k - 1, size * k - 1], fill=(255, 255, 255, alpha))
+    plate = plate.resize((size, size), Image.LANCZOS)  # drawn large and scaled down for a smooth edge
     st = Image.open(os.path.join(SITE, CH["logo"])).convert("RGBA")
-    inner = round(size * 0.86); st.thumbnail((inner, inner), Image.LANCZOS)
+    f = size * 0.86 / max(st.size); st = st.resize((round(st.width * f), round(st.height * f)), Image.LANCZOS)
     plate.alpha_composite(st, ((size - st.width) // 2, (size - st.height) // 2))
     return plate
 
@@ -154,43 +155,88 @@ def card(src, title, tag, out, size):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     img.convert("RGB").save(out, quality=88, optimize=True)
 
+def og_contours(W, H, colour, alpha):
+    """thin map contour rings in two corners; drawn at double size and scaled down so the lines stay smooth"""
+    k = 2; lay = Image.new("RGBA", (W * k, H * k), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for cx, cy, r0, step, n, ph in ((W - 70, 40, 60, 34, 12, 0.6), (40, H + 10, 70, 36, 11, 2.1)):
+        for i in range(n):
+            r = r0 + i * step; pts = []
+            for a in range(0, 361, 2):
+                t = math.radians(a)
+                rr = r * (1 + 0.10 * math.sin(3 * t + ph) + 0.06 * math.sin(5 * t + ph * 2.3) + 0.03 * math.sin(2 * t + i * 0.35))
+                pts.append(((cx + rr * math.cos(t)) * k, (cy + rr * math.sin(t) * 0.82) * k))
+            d.line(pts, fill=colour + (alpha if i % 4 else min(255, round(alpha * 1.8)),), width=k + (i % 4 == 0), joint="curve")
+    return lay.resize((W, H), Image.LANCZOS)
+
+def og_glow(W, H, inner, outer):
+    """a soft round glow behind the logo: `inner` in the middle, `outer` at the edges"""
+    s = 8; small = Image.new("RGB", (W // s, H // s)); px = small.load()
+    for y in range(H // s):
+        for x in range(W // s):
+            t = min(1, math.hypot(x * s / W - 0.5, (y * s - H * 0.42) / W) / 0.75) ** 1.25
+            px[x, y] = tuple(round(inner[c] + (outer[c] - inner[c]) * t) for c in range(3))
+    return small.resize((W, H), Image.BICUBIC).convert("RGBA")
+
 def make_og():
     """img/og.jpg: the picture shown when the home page is shared in a chat or on social media (1200 x 630).
-    Chat apps cut it to about 2:1, some to a square from the centre, so the words sit in the middle,
-    large enough to read in a small preview. The photo fills the frame; a shade at the bottom carries the words."""
+    Chat apps cut it to about 2:1, some to a square from the centre, so everything sits in the middle,
+    large enough to read in a small preview. meta.og_style picks the look:
+      "photo"       the share photo fills the frame, words on a shade at the bottom (default when there is a photo)
+      "logo"        no photo: the chapter logo on the brand colour, words below (default when there is none)
+      "logo-light"  the same on a light background"""
     M = S.get("meta", {}); out = os.path.join(SITE, M.get("og_image", "img/og.jpg"))
     if os.path.exists(out) and "--og" not in sys.argv: return
     W, H = 1200, 630; DEEP = (8, 44, 40)
-    img = Image.new("RGBA", (W, H), TEAL + (255,))
     photo = os.path.join(SITE, M.get("og_photo", ""))
-    if M.get("og_photo") and os.path.exists(photo):
+    style = M.get("og_style") or ("photo" if M.get("og_photo") and os.path.exists(photo) else "logo")
+    label = pick(M.get("og_label", ""), DEF) or f'{CH["brand"]} {pick(CH["country"], "en")}'.upper()
+    head = pick(M.get("og_headline", "") or M.get("og_tagline", ""), DEF)
+    sub = pick(M.get("og_sub", ""), DEF)
+    fl_, fh, fs = font(F_BOLD, 25), font(F_BLACK, 84 if style == "photo" else 80), font(F_REG, 27)
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    while d.textlength(head, font=fh) > 640 and fh.size > 44: fh = font(F_BLACK, fh.size - 4)  # stays whole in a centre square
+    c_label, c_head, c_sub = LIME, (255, 255, 255), (210, 230, 224)
+    if style == "photo":
         img = cover(Image.open(photo).convert("RGB"), W, H, M.get("og_photo_y", 0.3)).convert("RGBA")
         img.alpha_composite(Image.new("RGBA", (W, H), TEAL + (28,)))
         g = Image.new("L", (1, H))
         for y in range(H):
             t = min(1, max(0, (y - H * 0.40) / (H * 0.32))); g.putpixel((0, y), int(255 * 0.95 * t ** 1.3))
         shade = Image.new("RGBA", (W, H), DEEP + (255,)); shade.putalpha(g.resize((W, H))); img.alpha_composite(shade)
-    d = ImageDraw.Draw(img)
-    img.alpha_composite(logo_plate(104), (44, 36))
-    fx = 44 + 104 + 14
-    for f in CH.get("flags", []):
-        fl = Image.open(os.path.join(SITE, f["img"])).convert("RGBA").resize((51, 34), Image.LANCZOS)
-        d.rounded_rectangle([fx - 2, 69, fx + 52, 69 + 37], radius=5, fill=(255, 255, 255, 255))
-        img.alpha_composite(fl, (fx, 71)); fx += 63
-    label = pick(M.get("og_label", ""), DEF) or f'{CH["brand"]} {pick(CH["country"], "en")}'.upper()
-    head = pick(M.get("og_headline", "") or M.get("og_tagline", ""), DEF)
-    sub = pick(M.get("og_sub", ""), DEF)
-    fl_, fh, fs = font(F_BOLD, 25), font(F_BLACK, 84), font(F_REG, 27)
-    while d.textlength(head, font=fh) > 640 and fh.size > 44: fh = font(F_BLACK, fh.size - 4)  # stays whole in a centre square
-    gap = 3; lw = sum(d.textlength(c, font=fl_) + gap for c in label) - gap
-    y = 414; x = (W - lw) / 2
+        d = ImageDraw.Draw(img)
+        img.alpha_composite(logo_plate(104), (44, 36))
+        fx = 44 + 104 + 14
+        for f in CH.get("flags", []):
+            fl = Image.open(os.path.join(SITE, f["img"])).convert("RGBA").resize((51, 34), Image.LANCZOS)
+            d.rounded_rectangle([fx - 2, 69, fx + 52, 69 + 37], radius=5, fill=(255, 255, 255, 255))
+            img.alpha_composite(fl, (fx, 71)); fx += 63
+        y = 414
+    else:
+        light = style == "logo-light"; P = 250 if light else 236
+        if light:
+            img = og_glow(W, H, (255, 255, 255), (226, 240, 232)); img.alpha_composite(og_contours(W, H, (20, 160, 152), 34))
+            c_label, c_head, c_sub = (17, 137, 130), TEAL, (70, 96, 88)
+        else:
+            img = og_glow(W, H, (21, 96, 88), DEEP); img.alpha_composite(og_contours(W, H, (127, 214, 200), 30))
+        y = (H - (P + (20 if light else 34) + 25 + 17 + fh.size + 30 + (27 if sub else 0))) // 2 - 4  # the whole block, centred
+        if light:  # the logo as it is
+            st = Image.open(os.path.join(SITE, CH["logo"])).convert("RGBA")
+            st = st.resize((round(st.width * P / st.height), P), Image.LANCZOS)
+            img.alpha_composite(st, ((W - st.width) // 2, y))
+        else:      # the logo on a white round plate with a soft shadow
+            sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(sh).ellipse([(W - P) // 2, y + 10, (W + P) // 2, y + P + 10], fill=(0, 0, 0, 70))
+            img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+            img.alpha_composite(logo_plate(P, 255), ((W - P) // 2, y))
+        d = ImageDraw.Draw(img); y += P + (20 if light else 34)
+    gap = 3; lw = sum(d.textlength(c, font=fl_) + gap for c in label) - gap; x = (W - lw) / 2
     for c in label:  # letter-spaced
-        d.text((x, y), c, font=fl_, fill=LIME); x += d.textlength(c, font=fl_) + gap
+        d.text((x, y), c, font=fl_, fill=c_label); x += d.textlength(c, font=fl_) + gap
     y += 42
-    d.text(((W - d.textlength(head, font=fh)) / 2, y), head, font=fh, fill=(255, 255, 255)); y += fh.size + 30
-    if sub: d.text(((W - d.textlength(sub, font=fs)) / 2, y), sub, font=fs, fill=(214, 233, 227))
+    d.text(((W - d.textlength(head, font=fh)) / 2, y), head, font=fh, fill=c_head); y += fh.size + 30
+    if sub: d.text(((W - d.textlength(sub, font=fs)) / 2, y), sub, font=fs, fill=c_sub)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    img.convert("RGB").save(out, quality=90, optimize=True)
+    img.convert("RGB").save(out, quality=92, optimize=True)
 
 # ---------------------------------------------------------------- page template (posts, guides, tools)
 CSS = """
