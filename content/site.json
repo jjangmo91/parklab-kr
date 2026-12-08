@@ -7,9 +7,9 @@
       "en": "ParkLab Korea"
     },
     "description": {
-      "ko": "파크랩은 비영리 교육 이니셔티브입니다. 생태, 공간정보, 데이터, 딥러닝을 온라인 스터디와 기술 워크숍으로 함께 공부합니다.",
-      "es": "ParkLab es una iniciativa educativa sin fines de lucro. Estudiamos juntos ecología, información geográfica, datos y deep learning con sesiones en línea y talleres técnicos.",
-      "en": "ParkLab is a non-profit educational initiative. We study ecology, geospatial information, data and deep learning together through online study sessions and technical workshops."
+      "ko": "파크랩은 비영리 교육 이니셔티브입니다. 생태와 보호지역, 공간정보, 오픈소스 기술을 온라인 스터디와 기술 워크숍으로 함께 공부합니다.",
+      "es": "ParkLab es una iniciativa educativa sin fines de lucro. Estudiamos juntos ecología y áreas protegidas, información geográfica y tecnologías de código abierto con sesiones en línea y talleres técnicos.",
+      "en": "ParkLab is a non-profit educational initiative. We study ecology and protected areas, geospatial information and open-source technology together through online study sessions and technical workshops."
     },
     "og_image": "img/og.jpg",
     "og_style": "logo",
@@ -19,9 +19,9 @@
       "en": "An open community for data, science and protected areas"
     },
     "share_description": {
-      "ko": "생태·공간정보·데이터·딥러닝을 함께 공부하는 비영리 교육 이니셔티브",
-      "es": "Una iniciativa educativa sin fines de lucro para estudiar juntos ecología, información geográfica, datos y deep learning",
-      "en": "A non-profit educational initiative for studying ecology, geospatial information, data and deep learning together"
+      "ko": "생태와 보호지역, 공간정보, 오픈소스 기술을 함께 공부하는 비영리 교육 이니셔티브",
+      "es": "Una iniciativa educativa sin fines de lucro para estudiar juntos ecología y áreas protegidas, información geográfica y tecnologías de código abierto",
+      "en": "A non-profit educational initiative for studying ecology and protected areas, geospatial information and open-source technology together"
     },
     "og_label": "PARKLAB KOREA · 파크랩 한국",
     "og_headline": {
@@ -109,9 +109,9 @@
       "en": "An open community for <em>data, science</em> and protected areas"
     },
     "hero_lead": {
-      "ko": "공간정보, 오픈소스 기술, 환경생태에 다양한 경험을 가진 사람들이 퇴근 후 온라인으로 모여 함께 공부하는 비영리 교육 이니셔티브입니다.",
-      "es": "Una iniciativa educativa sin fines de lucro: personas con experiencias diversas en información geográfica, tecnologías de código abierto y ecología que se reúnen en línea después del trabajo para estudiar juntas.",
-      "en": "A non-profit educational initiative where people with diverse experience in geospatial information, open-source technology and ecology meet online after work to study together."
+      "ko": "생태와 보호지역, 공간정보, 오픈소스 기술에 다양한 경험을 가진 사람들이 퇴근 후 온라인으로 모여 함께 공부하는 비영리 교육 이니셔티브입니다.",
+      "es": "Una iniciativa educativa sin fines de lucro: personas con experiencias diversas en ecología y áreas protegidas, información geográfica y tecnologías de código abierto que se reúnen en línea después del trabajo para estudiar juntas.",
+      "en": "A non-profit educational initiative where people with diverse experience in ecology and protected areas, geospatial information and open-source technology meet online after work to study together."
     },
     "about_eyebrow": {
       "ko": "2021년부터",
