@@ -453,6 +453,10 @@ def build_index(post_lists):
     for c in site.get("cta", []):
         seg = c["href"].split("/"); href = "#" + "/".join([SEC.get(seg[0], seg[0])] + seg[1:])
         cta.append(f'<a class="btn {esc(c.get("style", "primary"))}" href="{href}"{" id=" + chr(34) + "cta-next" + chr(34) if c.get("next") else ""}>{spans(c["t"])}</a>')
+    more = site.get("work_more"); work_more = ""
+    if more:
+        seg = more["href"].split("/"); href = "#" + "/".join([SEC.get(seg[0], seg[0])] + seg[1:])
+        work_more = f'<a class="plink" href="{href}">{spans(more["t"])} →</a>'
     hide = "".join(f'html[data-l="{l}"] span[lang]:not([lang="{l}"])' + ("," if i < len(LANGS) - 1 else "") for i, l in enumerate(LANGS)) + "{display:none!important}"
     blocks = {
         "LANG_CSS": hide + '\nhtml[data-l="ko"] body{word-break:keep-all}',
@@ -460,6 +464,8 @@ def build_index(post_lists):
         "FLAGS_HEADER": flags_html(),
         "FLAGS_HERO": flags_html(cls="fl"),
         "CTA": "\n        ".join(cta),
+        "WORK_CLASS": " row" if site.get("work_layout") == "row" else "",
+        "WORK_MORE": work_more,
         "OG_LOCALES": "\n".join(f'<meta property="og:locale{"" if l == DEF else ":alternate"}" content="{CH.get("locales", {}).get(l, l)}">' for l in LANGS),
         "SITE_DATA": embed({"cfg": cfg, "ui": UI, "site": data}),
         "SITE_POSTS": embed(post_lists),

@@ -101,6 +101,6 @@
   "partners_eyebrow": {"ko": "협력기관", "es": "Con la colaboración de", "en": "In collaboration with"},
   "history_eyebrow": {"ko": "걸어온 길", "es": "Nuestra historia", "en": "Our story"},
   "history_title": {"ko": "시작부터 지금까지", "es": "Del comienzo hasta hoy", "en": "From the start to today"},
-  "contrib_eyebrow": {"ko": "기여한 사람들", "es": "Quienes han contribuido", "en": "Contributors"},
+  "contrib_eyebrow": {"ko": "컨트리뷰터", "es": "Colaboradores", "en": "Contributors"},
   "contrib_body": {"ko": "발표와 강의로 지식을 나눠 주신 분들입니다.", "es": "Personas que compartieron su conocimiento con charlas y clases.", "en": "People who shared their knowledge through talks and lectures."}
 }
