@@ -194,6 +194,14 @@ section{padding-block:56px}
 .partners img{width:100%;height:100%;object-fit:contain}
 .partners a{transition:transform .2s ease, border-color .2s ease}
 .partners a:hover{border-color:var(--lime);transform:translateY(-2px)}
+/* partners in groups (a small heading per group), wide tiles for word-mark logos, and a name in words where there is no logo */
+#partners .pgroup{margin:26px 0 10px;font:700 .8rem/1.2 var(--display);color:var(--muted);letter-spacing:.04em}
+#partners .pgroup:first-child{margin-top:0}
+.partners.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.partners.wide > *{position:relative;aspect-ratio:5/2;padding:0;border-radius:12px}
+.partners.wide img{position:absolute;left:9%;top:14%;width:82%;height:72%}
+.partners .pname{padding:0 8%;font:700 .86rem/1.3 var(--display);color:#0F4C46;text-align:center}
+#pnote{margin:6px 0 0}
 
 .project{background:var(--mint)}
 .project h2{color:var(--teal)}
@@ -322,6 +330,7 @@ footer .small{font-size:.8rem}
   .tl li{padding:20px 18px 0 0;border-left:0;border-top:2px solid var(--line)}
   .tl li::before{left:0;top:-7px}
   .partners{grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+  .partners.wide{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 
   .parts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .part{grid-template-columns:1fr}
@@ -461,6 +470,7 @@ footer .small{font-size:.8rem}
       <div id="partners-wrap">
         <div class="sec-head rv" style="margin:48px 0 18px">
           <p class="eyebrow">{{t:partners_eyebrow}}</p>
+          <p class="muted" id="pnote" hidden></p>
         </div>
         <div class="partners rv" id="partners"></div>
       </div>
@@ -632,9 +642,17 @@ footer .small{font-size:.8rem}
     return '<div class="person rv"><img class="ph" src="'+esc(p.img)+'" alt="'+esc(pick(p.name,DEF))+'"><div>'+(p.role?'<small class="role">'+tr(p.role)+'</small><br>':'')+'<b>'+tr(p.name)+'</b><br><span>'+tr(p.s)+'</span></div></div>'}).join('');
   if($('contrib'))$('contrib').innerHTML=(D.contributors||[]).map(function(c){
     return '<li><b>'+tr(c.name)+'</b>'+(c.org?'<span>'+tr(c.org)+'</span>':'')+'</li>'}).join('');
-  $('partners').innerHTML=(D.partners||[]).map(function(p){
-    var im='<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'">';
-    return p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="'+esc(p.name)+'">'+im+'</a>':'<div title="'+esc(p.name)+'">'+im+'</div>'}).join('');
+  (function(){var P=D.partners||[],cls='partners'+(D.partners_shape==='wide'?' wide':''),h='',open=false;
+    function tile(p){var nm=pick(p.name,DEF),inner=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(nm)+'" loading="lazy">':'<span class="pname">'+tr(p.name)+'</span>';
+      return p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="'+esc(nm)+'">'+inner+'</a>':'<div title="'+esc(nm)+'">'+inner+'</div>'}
+    if(P.some(function(p){return p.h})){  // {"h": heading} entries split the list into groups
+      P.forEach(function(p){
+        if(p.h){h+=(open?'</div>':'')+'<h3 class="pgroup">'+tr(p.h)+'</h3><div class="'+cls+'">';open=true}
+        else{if(!open){h+='<div class="'+cls+'">';open=true}h+=tile(p)}});
+      $('partners').className='rv';$('partners').innerHTML=h+(open?'</div>':'')}
+    else{$('partners').className=cls+' rv';$('partners').innerHTML=P.map(tile).join('')}
+    if(D.partners_note){$('pnote').innerHTML=tr(D.partners_note);$('pnote').hidden=false}
+  })();
   if(!(D.partners||[]).length)$('partners-wrap').hidden=true;
 
   // ---- downloads

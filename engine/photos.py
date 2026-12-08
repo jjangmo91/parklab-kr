@@ -11,7 +11,7 @@ Put the original photos, as they come from the camera or phone, into the sub-fol
   3_about       next to the introduction          1 photo, landscape
   4_activities  one sub-folder per activity       4 photos each, landscape (folder name starts with the activity id)
   5_people      profile pictures                  file name = person key (seong.jpg)
-  6_partners    partner logos                     file name = any; added by hand to site.json
+  6_partners    partner logos                     file name = ASCII letters and digits; added by hand to site.json
   7_share       picture for link previews         1 photo, landscape
   8_logo        chapter logo (optional)           logo.png = full logo, mark.png = symbol only
 
@@ -30,6 +30,7 @@ EXT = (".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff", ".bm
 PHOTO = (1200, 900)    # landscape photos, 4:3
 FACE = (400, 400)      # profile pictures
 LOGO = (400, 400)      # partner logos, fitted (never cut)
+LOGO_WIDE = (480, 200) # partner logos when site.json says "partners_shape": "wide" (word-mark logos in wide tiles)
 try:
     import pillow_heif; pillow_heif.register_heif_opener()
 except Exception:
@@ -83,6 +84,14 @@ def fit_contain(im, size, out):
     canvas.alpha_composite(im, ((size[0] - im.width) // 2, (size[1] - im.height) // 2))
     os.makedirs(os.path.dirname(out), exist_ok=True); canvas.save(out, optimize=True)
 
+def fit_inside(im, box, out):
+    """a logo at its own shape: empty edges trimmed, made smaller to fit the box, never stretched or padded"""
+    im = im.convert("RGBA"); flat = Image.new("RGBA", im.size, (255, 255, 255, 255)); flat.alpha_composite(im)
+    edge = Image.eval(flat.convert("L"), lambda v: 255 if v < 244 else 0).getbbox()
+    if edge: im = im.crop(edge)
+    im.thumbnail(box, Image.LANCZOS)
+    os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out, optimize=True)
+
 def run(root):
     site = load(); done = []
     def batch(folder, stem, limit=None):
@@ -116,7 +125,9 @@ def run(root):
         im = open_upright(src)
         if im is None: continue
         rel = f"img/lg/v/{re.sub(r'[^A-Za-z0-9_-]+', '_', os.path.splitext(os.path.basename(src))[0])}.png"
-        fit_contain(im, LOGO, os.path.join(SITE, rel)); done.append(f"로고 {rel} (site.json 의 partners 에 직접 추가)")
+        if site.get("partners_shape") == "wide": fit_inside(im, LOGO_WIDE, os.path.join(SITE, rel))
+        else: fit_contain(im, LOGO, os.path.join(SITE, rel))
+        done.append(f"로고 {rel} (site.json 의 partners 에 직접 추가)")
     share = images(find(root, "7_share"))
     if share:
         im = open_upright(share[0])

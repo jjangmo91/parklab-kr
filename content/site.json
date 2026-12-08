@@ -93,8 +93,8 @@
     },
     "partners_eyebrow": {
       "ko": "함께하는 기관",
-      "es": "Con el apoyo de",
-      "en": "With the support of"
+      "es": "Instituciones",
+      "en": "Organisations"
     }
   },
   "text": {
@@ -855,10 +855,184 @@
   ],
   "partners": [
     {
-      "img": "img/lg/v/KNPS_LOGO_V.png",
+      "h": {
+        "ko": "공공기관",
+        "es": "Instituciones públicas",
+        "en": "Public institutions"
+      },
+      "todo": "기관 로고는 각 기관 공식 사이트에서 가져온 것. 기관별 로고 사용 규정(특히 공공기관·대학)을 확인하고, 쓰면 안 되는 곳은 img 줄을 지우면 이름 글자로 바뀜"
+    },
+    {
+      "img": "img/lg/v/knps.png",
       "url": "https://www.knps.or.kr/",
-      "name": "Korea National Park Service",
-      "todo": "국립공원공단 로고를 사이트에 써도 되는지 확인. 안 되면 이 줄을 지우면 영역이 사라짐"
+      "name": {
+        "ko": "국립공원공단",
+        "es": "Servicio de Parques Nacionales de Corea",
+        "en": "Korea National Park Service"
+      }
+    },
+    {
+      "img": "img/lg/v/naas.png",
+      "url": "https://www.naas.go.kr/",
+      "name": {
+        "ko": "국립농업과학원",
+        "es": "Instituto Nacional de Ciencias Agrícolas",
+        "en": "National Institute of Agricultural Sciences"
+      }
+    },
+    {
+      "img": "img/lg/v/nie.png",
+      "url": "https://www.nie.re.kr/",
+      "name": {
+        "ko": "국립생태원",
+        "es": "Instituto Nacional de Ecología",
+        "en": "National Institute of Ecology"
+      }
+    },
+    {
+      "h": {
+        "ko": "학교",
+        "es": "Universidades",
+        "en": "Universities"
+      }
+    },
+    {
+      "img": "img/lg/v/cku.png",
+      "url": "https://www.cku.ac.kr/",
+      "name": {
+        "ko": "가톨릭관동대학교",
+        "es": "Universidad Católica Kwandong",
+        "en": "Catholic Kwandong University"
+      }
+    },
+    {
+      "img": "img/lg/v/gnu.png",
+      "url": "https://www.gnu.ac.kr/",
+      "name": {
+        "ko": "경상국립대학교",
+        "es": "Universidad Nacional de Gyeongsang",
+        "en": "Gyeongsang National University"
+      }
+    },
+    {
+      "img": "img/lg/v/pnu.png",
+      "url": "https://www.pusan.ac.kr/",
+      "name": {
+        "ko": "부산대학교",
+        "es": "Universidad Nacional de Pusan",
+        "en": "Pusan National University"
+      }
+    },
+    {
+      "img": "img/lg/v/snu-epi.png",
+      "url": "https://epi.snu.ac.kr/",
+      "name": {
+        "ko": "서울대학교 환경계획연구소",
+        "es": "Instituto de Planificación Ambiental de la SNU",
+        "en": "SNU Environmental Planning Institute"
+      }
+    },
+    {
+      "img": "img/lg/v/uos.png",
+      "url": "https://www.uos.ac.kr/",
+      "name": {
+        "ko": "서울시립대학교",
+        "es": "Universidad de Seúl",
+        "en": "University of Seoul"
+      }
+    },
+    {
+      "img": "img/lg/v/seoil.png",
+      "url": "https://www.seoil.ac.kr/",
+      "name": {
+        "ko": "서일대학교",
+        "es": "Universidad Seoil",
+        "en": "Seoil University"
+      }
+    },
+    {
+      "img": "img/lg/v/ucc.png",
+      "url": "https://www.ucc.ie/",
+      "name": {
+        "ko": "유니버시티 칼리지 코크",
+        "es": "University College Cork",
+        "en": "University College Cork"
+      }
+    },
+    {
+      "h": {
+        "ko": "기업",
+        "es": "Empresas",
+        "en": "Companies"
+      },
+      "todo": "디에이치엔이엔씨, 지리소데이터스튜디오, 지오씨엔아이는 공식 로고를 찾지 못해 이름 글자로 넣음. 로고 파일을 6_partners 폴더에 넣으면 교체 가능. 디에이치엔이엔씨는 표기(엔/앤) 확인"
+    },
+    {
+      "name": "디에이치엔이엔씨"
+    },
+    {
+      "img": "img/lg/v/mangosystem.png",
+      "url": "https://www.mangosystem.com/",
+      "name": {
+        "ko": "망고시스템",
+        "es": "Mango System",
+        "en": "Mango System"
+      }
+    },
+    {
+      "img": "img/lg/v/sia.png",
+      "url": "https://si-analytics.ai/",
+      "name": {
+        "ko": "에스아이에이",
+        "es": "SIA",
+        "en": "SIA"
+      }
+    },
+    {
+      "img": "img/lg/v/iwmi.png",
+      "url": "https://www.iwmi.kr/",
+      "name": {
+        "ko": "유역통합관리연구원",
+        "es": "Instituto de Gestión Integrada de Cuencas",
+        "en": "Integrated Watershed Management Institute"
+      }
+    },
+    {
+      "img": "img/lg/v/aifactory.png",
+      "url": "https://aifactory.space/",
+      "name": {
+        "ko": "인공지능팩토리",
+        "es": "AI Factory",
+        "en": "AI Factory"
+      }
+    },
+    {
+      "name": "지리소데이터스튜디오"
+    },
+    {
+      "name": {
+        "ko": "지오씨엔아이",
+        "es": "GEO C&I",
+        "en": "GEO C&I"
+      }
+    },
+    {
+      "img": "img/lg/v/carbonace.png",
+      "url": "https://www.carbonace.co.kr/",
+      "name": {
+        "ko": "카본에이스",
+        "es": "Carbonace",
+        "en": "Carbonace"
+      }
+    },
+    {
+      "img": "img/lg/v/ksic.png",
+      "url": "https://www.ksic.net/",
+      "name": {
+        "ko": "한국공간정보통신",
+        "es": "KSIC",
+        "en": "KSIC"
+      }
     }
   ],
   "workshops": [
@@ -1162,5 +1336,11 @@
       "es": "Ver las actividades",
       "en": "See the activities"
     }
+  },
+  "partners_shape": "wide",
+  "partners_note": {
+    "ko": "파크랩에 기여해 온 사람들이 속한 기관입니다.",
+    "es": "Instituciones a las que pertenecen quienes han contribuido a ParkLab.",
+    "en": "Organisations that ParkLab's contributors belong to."
   }
 }

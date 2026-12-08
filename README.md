@@ -35,6 +35,7 @@
 | `work_layout`, `work_more` | 함께 한 것의 모양 | `"work_layout": "row"`는 카드를 한 줄로 놓습니다. `"work_more": {"href": "workshops", "t": 문구}`는 제목 아래에 링크를 답니다 |
 | `people` | 사람들 | `"role"`을 적으면 이름 위에 역할 표시가 붙습니다 |
 | `contributors` | 컨트리뷰터 | `{"name": 이름, "org": 소속}`. 본인 확인을 받은 명단만 올립니다 |
+| `partners` | 함께하는 기관 | `{"img": 로고, "url": 주소, "name": 이름}`. `img`가 없으면 이름이 글자로 나옵니다. `{"h": 묶음 제목}`을 사이에 넣으면 묶음이 나뉩니다. `"partners_shape": "wide"`는 가로로 긴 로고에 맞는 넓은 칸으로 바꾸고, `"partners_note"`는 제목 아래에 한 줄 설명을 답니다 |
 
 ## 사진을 넣는 방법
 
@@ -53,7 +54,7 @@ python build_site.py
 | `3_about` | 소개 글 옆 | 1장, 가로 |
 | `4_activities/<활동 id …>` | 활동별 사진 | 4장씩, 가로 |
 | `5_people` | 프로필 (파일 이름 = 사람 key) | 사람마다 1장 |
-| `6_partners` | 기관 로고 | 필요한 만큼 |
+| `6_partners` | 기관 로고. 파일 이름은 영문과 숫자로 짓습니다 (`pnu.png`처럼). 로고를 써도 되는지는 기관마다 확인합니다 | 필요한 만큼 |
 | `7_share` | 링크 공유 미리보기 대표 사진 (미리보기 모양이 `photo`일 때만) | 1장, 가로 |
 | `8_logo` | 지부 로고 (`logo.png`, `mark.png`) | 선택 |
 
