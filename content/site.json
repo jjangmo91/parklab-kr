@@ -109,9 +109,9 @@
       "en": "Park + Lab: a park and a laboratory"
     },
     "about_body": {
-      "ko": "2021년, 국립공원공단 직원과 다른 공공기관, 대학, 기업의 사람들이 함께 시작했습니다. 지금은 80여 명이 소속과 직급에 관계없이 지식과 기술을 나눕니다. 사무실도 전담 직원도 없습니다. 2026년에는 이 경험이 도미니카공화국의 ParkLab DR로 이어졌습니다.",
-      "es": "Comenzó en 2021, con personal del Servicio de Parques Nacionales de Corea (KNPS) y personas de otras instituciones públicas, universidades y empresas. Hoy más de 80 miembros comparten conocimientos y técnicas, sin distinción de cargo ni institución. No tenemos oficina ni personal dedicado. En 2026 esta experiencia llegó a la República Dominicana con ParkLab DR.",
-      "en": "It began in 2021 with staff of the Korea National Park Service (KNPS) and people from other public agencies, universities and companies. Today more than 80 members share knowledge and skills regardless of title or affiliation. We have no office and no dedicated staff. In 2026 this experience reached the Dominican Republic as ParkLab DR."
+      "ko": "2021년, 소속이 서로 다른 사람들이 함께 공부하려고 모이면서 시작했습니다. 지금은 국내외 공공기관과 연구기관, 대학, 기업, 국제기구에 있는 사람들과 개인 개발자까지 80여 명이 소속과 직급에 관계없이 지식과 기술을 나눕니다. 사무실도 전담 직원도 없습니다. 2026년에는 이 경험이 도미니카공화국의 ParkLab DR로 이어졌습니다.",
+      "es": "Comenzó en 2021, cuando personas de distintas instituciones se reunieron para estudiar juntas. Hoy somos más de 80 miembros, de instituciones públicas, centros de investigación, universidades, empresas y organismos internacionales, dentro y fuera de Corea, además de desarrolladores independientes, y compartimos conocimientos y técnicas sin distinción de cargo ni institución. No tenemos oficina ni personal dedicado. En 2026 esta experiencia llegó a la República Dominicana con ParkLab DR.",
+      "en": "It began in 2021, when people from different institutions got together to study. Today more than 80 members, from public agencies, research institutes, universities, companies and international organisations in Korea and abroad, along with independent developers, share knowledge and skills regardless of title or affiliation. We have no office and no dedicated staff. In 2026 this experience reached the Dominican Republic as ParkLab DR."
     },
     "skills_eyebrow": {
       "ko": "무엇을 배우나요",
@@ -366,9 +366,9 @@
           "en": "People who want to tackle ecology and protected-area problems with data"
         },
         {
-          "ko": "국내외 공공기관, 연구기관, 대학, 기업, 국제기구에 있는 분과 개인 개발자",
-          "es": "Personas de instituciones públicas, centros de investigación, universidades, empresas y organismos internacionales, dentro y fuera de Corea, y desarrolladores independientes",
-          "en": "People at public agencies, research institutes, universities, companies and international organisations, in Korea or abroad, and independent developers"
+          "ko": "자기 분야의 지식을 나누고 다른 분야 사람들에게 배우고 싶은 분",
+          "es": "Quienes quieren compartir lo que saben y aprender de personas de otros campos",
+          "en": "People who want to share what they know and learn from people in other fields"
         },
         {
           "ko": "GIS나 코딩이 처음이라 막막한 분",
