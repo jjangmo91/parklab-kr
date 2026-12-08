@@ -98,5 +98,9 @@
   "news_body": {"ko": "소식을 열어 읽고, 링크로 공유해 보세요.", "es": "Abra una noticia para leerla y compartirla.", "en": "Open a story to read and share it."},
   "latest_eyebrow": {"ko": "안내서와 소식", "es": "Guías y noticias", "en": "Guides and news"},
   "latest_title": {"ko": "최신 글", "es": "Lo más reciente", "en": "Latest posts"},
-  "partners_eyebrow": {"ko": "협력기관", "es": "Con la colaboración de", "en": "In collaboration with"}
+  "partners_eyebrow": {"ko": "협력기관", "es": "Con la colaboración de", "en": "In collaboration with"},
+  "history_eyebrow": {"ko": "걸어온 길", "es": "Nuestra historia", "en": "Our story"},
+  "history_title": {"ko": "시작부터 지금까지", "es": "Del comienzo hasta hoy", "en": "From the start to today"},
+  "contrib_eyebrow": {"ko": "기여한 사람들", "es": "Quienes han contribuido", "en": "Contributors"},
+  "contrib_body": {"ko": "발표와 강의로 지식을 나눠 주신 분들입니다.", "es": "Personas que compartieron su conocimiento con charlas y clases.", "en": "People who shared their knowledge through talks and lectures."}
 }

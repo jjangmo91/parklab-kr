@@ -7,9 +7,9 @@
       "en": "ParkLab Korea"
     },
     "description": {
-      "ko": "국립공원공단에서 시작한 열린 학습 공동체. 생태, 공간정보, 데이터, 딥러닝을 온라인 스터디와 기술 워크숍으로 함께 공부합니다.",
-      "es": "Una comunidad abierta de aprendizaje que nació en el Servicio de Parques Nacionales de Corea. Estudiamos juntos ecología, información geográfica, datos y deep learning.",
-      "en": "An open learning community that began at the Korea National Park Service. We study ecology, geospatial information, data and deep learning together."
+      "ko": "파크랩은 비영리 교육 이니셔티브입니다. 생태, 공간정보, 데이터, 딥러닝을 온라인 스터디와 기술 워크숍으로 함께 공부합니다.",
+      "es": "ParkLab es una iniciativa educativa sin fines de lucro. Estudiamos juntos ecología, información geográfica, datos y deep learning con sesiones en línea y talleres técnicos.",
+      "en": "ParkLab is a non-profit educational initiative. We study ecology, geospatial information, data and deep learning together through online study sessions and technical workshops."
     },
     "og_image": "img/og.jpg",
     "og_photo": "img/ph/og-photo.jpg",
@@ -94,9 +94,9 @@
       "en": "An open community for <em>data, science</em> and protected areas"
     },
     "hero_lead": {
-      "ko": "국립공원공단에서 시작해 여러 공공기관, 대학, 기업의 사람들이 함께합니다. 퇴근 후 온라인으로 모여 생태, 공간정보, 데이터, 딥러닝을 같이 공부합니다.",
-      "es": "Nació en el Servicio de Parques Nacionales de Corea (KNPS) y hoy reúne a personas de instituciones públicas, universidades y empresas. Después del trabajo nos conectamos para estudiar juntos ecología, información geográfica, datos y deep learning.",
-      "en": "It began at the Korea National Park Service (KNPS) and now brings together people from public agencies, universities and companies. After work we meet online to study ecology, geospatial information, data and deep learning."
+      "ko": "파크랩(ParkLab)은 공간정보, 오픈소스 기술, 환경생태에 다양한 경험을 가진 사람들이 함께하는 비영리 교육 이니셔티브입니다. 퇴근 후 온라인으로 모여 생태, 공간정보, 데이터, 딥러닝을 같이 공부합니다.",
+      "es": "ParkLab es una iniciativa educativa sin fines de lucro que reúne a personas con experiencias diversas en información geográfica, tecnologías de código abierto y ecología. Después del trabajo nos conectamos para estudiar juntos ecología, información geográfica, datos y deep learning.",
+      "en": "ParkLab is a non-profit educational initiative of people with diverse experience in geospatial information, open-source technology and ecology. After work we meet online to study ecology, geospatial information, data and deep learning together."
     },
     "about_eyebrow": {
       "ko": "2021년부터",
@@ -109,9 +109,9 @@
       "en": "Park + Lab: a park and a laboratory"
     },
     "about_body": {
-      "ko": "파크랩은 2021년 국립공원공단 안의 작은 학습 동아리로 시작했습니다. 지금은 국립공원 직원뿐 아니라 다른 공공기관, 대학, 기업에서 온 84명이 소속과 직급에 관계없이 함께 공부하는 지식공유 커뮤니티입니다. 사무실도 전담 직원도 없습니다. 카카오톡 단톡방과 화상회의, 그리고 퇴근 후 저녁 시간이 전부입니다. 2026년에는 이 경험이 도미니카공화국의 ParkLab DR로 이어졌습니다.",
-      "es": "ParkLab nació en 2021 como un pequeño grupo de estudio dentro del Servicio de Parques Nacionales de Corea (KNPS). Hoy es una comunidad de intercambio de conocimiento con 84 miembros: personal de parques nacionales y también de otras instituciones públicas, universidades y empresas, sin distinción de cargo ni institución. No tenemos oficina ni personal dedicado: solo un chat grupal, videollamadas y las tardes después del trabajo. En 2026 esta experiencia llegó a la República Dominicana con ParkLab DR.",
-      "en": "ParkLab started in 2021 as a small study group inside the Korea National Park Service (KNPS). Today it is a knowledge-sharing community of 84 members from national parks, other public agencies, universities and companies, open to everyone regardless of title or affiliation. We have no office and no dedicated staff: just a group chat, video calls and evenings after work. In 2026 this experience reached the Dominican Republic as ParkLab DR."
+      "ko": "파크랩은 2021년에 시작한 비영리 교육 이니셔티브입니다. 처음부터 국립공원공단 직원과 다른 공공기관, 대학, 기업의 사람들이 함께했고, 지금은 80여 명이 소속과 직급에 관계없이 지식과 기술을 나눕니다. 사무실도 전담 직원도 없습니다. 소식은 카카오톡 단톡방에서 나누고, 퇴근 후 저녁에 줌이나 구글 미트에서 온라인 스터디를 엽니다. 2026년에는 이 경험이 도미니카공화국의 ParkLab DR로 이어졌습니다.",
+      "es": "ParkLab es una iniciativa educativa sin fines de lucro que comenzó en 2021. Desde el principio participaron personal del Servicio de Parques Nacionales de Corea (KNPS) y personas de otras instituciones públicas, universidades y empresas; hoy más de 80 miembros comparten conocimientos y técnicas, sin distinción de cargo ni institución. No tenemos oficina ni personal dedicado: compartimos las novedades en un chat grupal y, por la tarde después del trabajo, hacemos sesiones de estudio en línea por Zoom o Google Meet. En 2026 esta experiencia llegó a la República Dominicana con ParkLab DR.",
+      "en": "ParkLab is a non-profit educational initiative that began in 2021. From the start it brought together staff of the Korea National Park Service (KNPS) and people from other public agencies, universities and companies; today more than 80 members share knowledge and skills regardless of title or affiliation. We have no office and no dedicated staff: we share news in a group chat and hold online study sessions on Zoom or Google Meet in the evenings after work. In 2026 this experience reached the Dominican Republic as ParkLab DR."
     },
     "skills_eyebrow": {
       "ko": "무엇을 배우나요",
@@ -124,19 +124,19 @@
       "en": "Open-source tools, public data and real problems from the field"
     },
     "work_eyebrow": {
-      "ko": "함께 만든 것",
+      "ko": "함께 한 것",
       "es": "Lo que hacemos juntos",
-      "en": "What we build together"
+      "en": "What we do together"
     },
     "work_title": {
-      "ko": "현장 데이터를 이렇게 씁니다",
-      "es": "Cómo usamos los datos de campo",
-      "en": "How we use field data"
+      "ko": "배운 것을 실제 문제에 써 봅니다",
+      "es": "Llevamos lo aprendido a problemas reales",
+      "en": "Putting what we learn to work on real problems"
     },
     "work_body": {
-      "ko": "공부에서 끝나지 않습니다. 구성원의 질문을 연구와 서비스로 이어 갑니다.",
-      "es": "No nos quedamos en el estudio: llevamos las preguntas de los miembros a la investigación y a servicios reales.",
-      "en": "We don't stop at studying. Members' questions turn into research and working services."
+      "ko": "스터디에서 끝나지 않습니다. 함께 대회에 나가고, 회원들은 소속을 넘어 연구와 프로젝트를 이어 갑니다.",
+      "es": "No nos quedamos en el estudio: participamos juntos en competencias, y los miembros continúan con investigaciones y proyectos más allá de sus instituciones.",
+      "en": "We don't stop at studying. We enter challenges together, and members carry on with research and projects across institutions."
     },
     "people_eyebrow": {
       "ko": "파크랩 사람들",
@@ -154,9 +154,14 @@
       "en": "Let's learn together with data"
     },
     "footer_body": {
-      "ko": "2021년 국립공원공단에서 시작한 열린 학습 공동체",
-      "es": "Una comunidad abierta de aprendizaje que nació en el KNPS en 2021",
-      "en": "An open learning community that began at KNPS in 2021"
+      "ko": "2021년에 시작한 비영리 교육 이니셔티브",
+      "es": "Iniciativa educativa sin fines de lucro, desde 2021",
+      "en": "A non-profit educational initiative since 2021"
+    },
+    "contrib_body": {
+      "ko": "기술 워크숍과 오픈사이언스 컨퍼런스에서 발표와 강의로 지식을 나눠 주신 분들입니다.",
+      "es": "Personas que compartieron su conocimiento con charlas y clases en los talleres técnicos y las conferencias de ciencia abierta.",
+      "en": "People who shared their knowledge through talks and lectures at the technical workshops and open science conferences."
     }
   },
   "cta": [
@@ -174,9 +179,9 @@
       "href": "home/work",
       "style": "light",
       "t": {
-        "ko": "함께 만든 것",
+        "ko": "함께 한 것",
         "es": "Lo que hacemos juntos",
-        "en": "What we build"
+        "en": "What we do together"
       }
     }
   ],
@@ -190,17 +195,19 @@
   ],
   "stats": [
     {
-      "n": 84,
+      "n": 80,
       "ko": "회원",
       "es": "miembros",
       "en": "members",
-      "todo": "회원 수는 2026년 11월 기준 84명"
+      "todo": "회원 수는 고정된 숫자 대신 '80+'로 표기 (2026년 11월 기준 84명). 다른 표현이 좋으면 바꾸기",
+      "suf": "+"
     },
     {
       "n": 8,
       "ko": "오프라인 기술 워크숍",
       "es": "talleres técnicos presenciales",
-      "en": "in-person technical workshops"
+      "en": "in-person technical workshops",
+      "todo": "5차 워크숍은 열리지 않았으므로 실제 개최는 7회. '8'로 둘지 '7'로 고칠지 결정"
     },
     {
       "n": 2,
@@ -253,9 +260,9 @@
         "en": "Online study"
       },
       "s": {
-        "ko": "기수제로 모여 퇴근 후 온라인으로 공부합니다. QGIS와 공간 분석에서 시작해 파이썬과 데이터 분석을 거쳐 딥러닝까지 왔습니다.",
-        "es": "Por cohortes, después del trabajo. Empezamos con QGIS y análisis espacial, seguimos con Python y análisis de datos, y llegamos al deep learning.",
-        "en": "In cohorts, after work. We started with QGIS and spatial analysis, moved on to Python and data analysis, and have now reached deep learning."
+        "ko": "주제를 정해 참가자를 모으고, 퇴근 후 온라인으로 함께 공부합니다. QGIS와 공간 분석, 파이썬과 데이터 분석, 생태 모델링, 딥러닝과 수학까지 다양한 주제를 다룹니다.",
+        "es": "Elegimos un tema, reunimos a quienes quieran participar y estudiamos en línea después del trabajo. Los temas son variados: QGIS y análisis espacial, Python y análisis de datos, modelos ecológicos, deep learning y matemáticas.",
+        "en": "We pick a topic, gather whoever wants to join and study online after work. Topics vary widely: QGIS and spatial analysis, Python and data analysis, ecological modelling, deep learning and mathematics."
       }
     },
     {
@@ -265,9 +272,9 @@
         "en": "Technical workshops"
       },
       "s": {
-        "ko": "1년에 한두 번은 화면 밖에서 직접 만납니다. 발표자는 외부 강사가 아니라 회원들입니다.",
-        "es": "Una o dos veces al año nos vemos en persona. Quienes presentan no son ponentes externos, sino los propios miembros.",
-        "en": "Once or twice a year we meet in person. The speakers are not outside lecturers but the members themselves."
+        "ko": "1년에 한두 번 오프라인으로 모입니다. 회원들이 각자 관심 분야의 지식과 기술을 발표와 실습으로 나눕니다.",
+        "es": "Una o dos veces al año nos reunimos en persona. Los miembros comparten los conocimientos y técnicas de sus áreas de interés con charlas y prácticas.",
+        "en": "Once or twice a year we meet in person. Members share the knowledge and skills of their own fields through talks and hands-on sessions."
       }
     },
     {
@@ -277,9 +284,9 @@
         "en": "Research and projects"
       },
       "s": {
-        "ko": "구성원의 질문에서 시작해 함께 연구하고 만듭니다. 종분포모델 공동연구, Finding Gap, NASA 해커톤이 그렇게 나왔습니다.",
-        "es": "Nacen de las preguntas de los miembros: un estudio de distribución de especies, Finding Gap y un hackatón de la NASA.",
-        "en": "They grow out of members' questions: a species distribution study, Finding Gap and a NASA hackathon."
+        "ko": "회원들이 소속을 넘어 공동연구와 프로젝트를 함께 하고 있습니다. 커뮤니티에서 쌓인 인적 네트워크가 그 바탕입니다.",
+        "es": "Los miembros colaboran en investigaciones y proyectos más allá de sus instituciones, gracias a la red de personas que se forma en la comunidad.",
+        "en": "Members work together on research and projects across institutions, building on the network of people the community brings together."
       }
     }
   ],
@@ -374,27 +381,10 @@
   ],
   "facts": [
     {
-      "k": {
-        "ko": "공동연구",
-        "es": "Investigación conjunta",
-        "en": "Joint research"
-      },
-      "v": {
-        "ko": "사슴벌레 종분포모델 공동연구. 국가 조사와 시민과학 자료 가운데 어떤 데이터가 종이 사는 곳을 더 잘 알려 주는지, 10년 동안 발로 모은 현장 자료로 검증했습니다.",
-        "es": "Un estudio de distribución de escarabajos ciervo: ¿qué datos nos dicen mejor dónde vive una especie, los censos nacionales o la ciencia ciudadana? Lo validamos con datos de campo reunidos a pie durante diez años.",
-        "en": "A stag beetle distribution study: which data tell us better where a species lives, national surveys or citizen science? We validated the models with field data collected on foot over ten years."
-      }
-    },
-    {
-      "k": {
-        "ko": "Finding Gap",
-        "es": "Finding Gap",
-        "en": "Finding Gap"
-      },
-      "v": {
-        "ko": "한국 국가 생물종 목록 39,972종 가운데 49%는 관찰 기록이 하나도 없습니다. 서로 다른 기관의 회원들이 모여, 이 공백을 1km 격자 지도로 보여 주고 시민이 채워 가는 웹 서비스를 만들었습니다. <a href=\"https://finding-gap-app.beetledex.com\" target=\"_blank\" rel=\"noopener\">finding-gap-app.beetledex.com</a>",
-        "es": "De las 39 972 especies de la lista nacional de Corea, el 49 % no tiene ni un solo registro de observación. Miembros de distintas instituciones unieron fuerzas para crear un servicio web que muestra esos vacíos en una cuadrícula de 1 km e invita a la ciudadanía a llenarlos. <a href=\"https://finding-gap-app.beetledex.com\" target=\"_blank\" rel=\"noopener\">finding-gap-app.beetledex.com</a>",
-        "en": "Of the 39,972 species on Korea's national list, 49% have no observation record at all. Members from different institutions joined forces to build a web service that shows these gaps on a 1 km grid and invites citizens to fill them. <a href=\"https://finding-gap-app.beetledex.com\" target=\"_blank\" rel=\"noopener\">finding-gap-app.beetledex.com</a>"
+      "h": {
+        "ko": "파크랩이 함께 한 것",
+        "es": "Lo que hicimos como ParkLab",
+        "en": "Done together as ParkLab"
       }
     },
     {
@@ -411,14 +401,132 @@
     },
     {
       "k": {
-        "ko": "딥러닝 시리즈 스터디",
-        "es": "Serie de estudio de deep learning",
-        "en": "Deep learning study series"
+        "ko": "딥러닝 시리즈 스터디 · 진행 중",
+        "es": "Serie de estudio de deep learning · en curso",
+        "en": "Deep learning study series · ongoing"
       },
       "v": {
         "ko": "먼저 만들어 보고, 그다음에 이해합니다. 카메라트랩 사진에서 동물을 찾는 것에서 시작해, 왜 되는지를 수학으로 따라갑니다.",
         "es": "Primero lo hacemos; después, lo entendemos. Empezamos detectando animales en fotos de cámaras trampa y seguimos el porqué con matemáticas.",
         "en": "First we build it, then we understand it. We start by finding animals in camera-trap photos and follow the why with mathematics."
+      }
+    },
+    {
+      "h": {
+        "ko": "회원들이 이어 가는 연구와 프로젝트",
+        "es": "Investigaciones y proyectos de los miembros",
+        "en": "Research and projects led by members"
+      },
+      "s": {
+        "ko": "파크랩의 사업이 아니라 회원들이 직접 이끄는 일입니다. 서로 다른 기관의 회원들이 소속을 넘어 함께하고 있습니다.",
+        "es": "No son proyectos de ParkLab como organización: los dirigen los propios miembros, que colaboran desde instituciones distintas.",
+        "en": "These are not ParkLab's own projects: members from different institutions lead them and work on them together."
+      },
+      "todo": "공동연구와 Finding Gap을 '회원 프로젝트'로 구분해 실음. 함께 하는 분께 확인한 뒤 유지할지 뺄지 결정 (빼려면 이 묶음과 아래 두 항목을 지우면 됨)"
+    },
+    {
+      "k": {
+        "ko": "회원 공동연구",
+        "es": "Investigación de miembros",
+        "en": "Member research"
+      },
+      "v": {
+        "ko": "사슴벌레 종분포모델 연구. 국가 조사와 시민과학 자료 가운데 어떤 데이터가 종이 사는 곳을 더 잘 알려 주는지, 10년 동안 발로 모은 현장 자료로 검증했습니다.",
+        "es": "Un estudio de distribución de escarabajos ciervo: ¿qué datos nos dicen mejor dónde vive una especie, los censos nacionales o la ciencia ciudadana? Los modelos se validaron con datos de campo reunidos a pie durante diez años.",
+        "en": "A stag beetle distribution study: which data tell us better where a species lives, national surveys or citizen science? The models were validated with field data collected on foot over ten years."
+      }
+    },
+    {
+      "k": {
+        "ko": "회원 프로젝트 · Finding Gap",
+        "es": "Proyecto de miembros · Finding Gap",
+        "en": "Member project · Finding Gap"
+      },
+      "v": {
+        "ko": "한국 국가 생물종 목록 39,972종 가운데 49%는 관찰 기록이 하나도 없습니다. 이 공백을 1km 격자 지도로 보여 주고 시민이 채워 가는 웹 서비스입니다. <a href=\"https://finding-gap-app.beetledex.com\" target=\"_blank\" rel=\"noopener\">finding-gap-app.beetledex.com</a>",
+        "es": "De las 39 972 especies de la lista nacional de Corea, el 49 % no tiene ni un solo registro de observación. Finding Gap es un servicio web que muestra esos vacíos en una cuadrícula de 1 km e invita a la ciudadanía a llenarlos. <a href=\"https://finding-gap-app.beetledex.com\" target=\"_blank\" rel=\"noopener\">finding-gap-app.beetledex.com</a>",
+        "en": "Of the 39,972 species on Korea's national list, 49% have no observation record at all. Finding Gap is a web service that shows these gaps on a 1 km grid and invites citizens to fill them. <a href=\"https://finding-gap-app.beetledex.com\" target=\"_blank\" rel=\"noopener\">finding-gap-app.beetledex.com</a>"
+      }
+    }
+  ],
+  "history": [
+    {
+      "y": "2021",
+      "t": {
+        "ko": "시작",
+        "es": "El comienzo",
+        "en": "The start"
+      },
+      "s": {
+        "ko": "창립자 유병혁이 파크랩을 열었습니다. 처음부터 국립공원공단 직원과 대학, 기업, 다른 기관의 사람들이 함께했습니다.",
+        "es": "El fundador Byeong-Hyeok Yu puso en marcha ParkLab. Desde el principio participaron personal del KNPS y personas de universidades, empresas y otras instituciones.",
+        "en": "Founder Byeong-Hyeok Yu started ParkLab. From the beginning, KNPS staff were joined by people from universities, companies and other institutions."
+      },
+      "todo": "연혁은 워크숍 보고서를 바탕으로 쓴 초안. 시작 계기와 초기 이야기는 유병혁 센터장님께 확인해 보강"
+    },
+    {
+      "y": "2022",
+      "t": {
+        "ko": "첫 기술 워크숍",
+        "es": "Primer taller técnico",
+        "en": "First technical workshop"
+      },
+      "s": {
+        "ko": "12월 진주 경상국립대학교에서 23명이 처음으로 한자리에 모였습니다.",
+        "es": "En diciembre, 23 personas se reunieron por primera vez en la Universidad Nacional de Gyeongsang, en Jinju.",
+        "en": "In December, 23 people met in person for the first time at Gyeongsang National University in Jinju."
+      }
+    },
+    {
+      "y": "2023",
+      "t": {
+        "ko": "첫 오픈사이언스 컨퍼런스",
+        "es": "Primera Conferencia de Ciencia Abierta",
+        "en": "First Open Science Conference"
+      },
+      "s": {
+        "ko": "서울에서 2차, 3차 워크숍을 열고, 11월 킨텍스에서 누구나 참여할 수 있는 첫 컨퍼런스를 열었습니다.",
+        "es": "Tras el 2.º y el 3.er taller en Seúl, en noviembre celebramos en KINTEX la primera conferencia, abierta a todo el público.",
+        "en": "After the 2nd and 3rd workshops in Seoul, we held our first conference, open to everyone, at KINTEX in November."
+      }
+    },
+    {
+      "y": "2024",
+      "t": {
+        "ko": "리더 순환제",
+        "es": "Rotación de liderazgo",
+        "en": "Rotating leadership"
+      },
+      "s": {
+        "ko": "4차 워크숍에서 리더 순환제를 도입하고 성정모가 2대 리더를 이어받았습니다. 지리산에서 1박 2일 워크숍을, 킨텍스에서 두 번째 컨퍼런스를 열었습니다.",
+        "es": "En el 4.º taller adoptamos la rotación de liderazgo y Jeong-mo Seong asumió como segundo líder. Hicimos un taller de dos días en Jirisan y la segunda conferencia en KINTEX.",
+        "en": "At the 4th workshop we adopted rotating leadership and Jeong-mo Seong took over as second leader. We held a two-day workshop in Jirisan and our second conference at KINTEX."
+      }
+    },
+    {
+      "y": "2025",
+      "t": {
+        "ko": "NASA 해커톤",
+        "es": "Hackatón de la NASA",
+        "en": "NASA hackathon"
+      },
+      "s": {
+        "ko": "7차 워크숍을 열고, 회원 다섯 명이 한 팀으로 NASA Space Apps Challenge에 참가했습니다.",
+        "es": "Celebramos el 7.º taller y cinco miembros participaron como equipo en el NASA Space Apps Challenge.",
+        "en": "We held the 7th workshop, and five members entered the NASA Space Apps Challenge as a team."
+      }
+    },
+    {
+      "y": "2026",
+      "t": {
+        "ko": "ParkLab DR",
+        "es": "ParkLab DR",
+        "en": "ParkLab DR"
+      },
+      "s": {
+        "ko": "딥러닝 시리즈 스터디와 8차 워크숍을 진행했고, 11월 도미니카공화국 산토도밍고에서 제1차 ParkLab DR 기술 워크숍이 열렸습니다.",
+        "es": "Avanzamos con la serie de estudio de deep learning y el 8.º taller, y en noviembre se celebró en Santo Domingo el 1.er Taller Técnico de ParkLab DR.",
+        "en": "We ran the deep learning study series and the 8th workshop, and in November the 1st ParkLab DR Technical Workshop took place in Santo Domingo."
       }
     }
   ],
@@ -432,11 +540,16 @@
         "en": "Byeong-Hyeok Yu"
       },
       "s": {
-        "ko": "창립자(2021). 국립공원공단 국제개발협력센터장",
-        "es": "Fundador (2021). Director de KNPS-IDCC",
-        "en": "Founder (2021). Director, KNPS International Development Cooperation Center"
+        "ko": "1대 리더 (2021~2024). 국립공원공단 국제개발협력센터장",
+        "es": "Primer líder (2021–2024). Director de KNPS-IDCC",
+        "en": "First leader (2021–2024). Director, KNPS International Development Cooperation Center"
       },
-      "todo": "유병혁 센터장님 사진은 도미니카 사이트의 것을 그대로 썼음. 사용 여부와 직함 확인"
+      "todo": "유병혁 센터장님 사진은 도미니카 사이트의 것을 그대로 썼음. 사용 여부와 직함 확인",
+      "role": {
+        "ko": "창립자 · Founder",
+        "es": "Fundador",
+        "en": "Founder"
+      }
     },
     {
       "key": "seong",
@@ -447,11 +560,16 @@
         "en": "Jeong-mo Seong"
       },
       "s": {
-        "ko": "대표(2024년부터). 국립공원공단",
-        "es": "Coordinador desde 2024. KNPS",
-        "en": "Lead since 2024. KNPS"
+        "ko": "2대 리더 (2024~). 국립공원공단",
+        "es": "Segundo líder (desde 2024). KNPS",
+        "en": "Second leader (since 2024). KNPS"
       },
-      "todo": "프로필 사진 넣기. 함께 소개할 사람이 더 있으면 본인 동의를 받아 추가"
+      "todo": "프로필 사진 넣기. 부리더 이름과 사진을 받아 카드 추가. '기여한 사람들' 명단은 확인을 받은 뒤 contributors 항목으로 추가",
+      "role": {
+        "ko": "리더",
+        "es": "Líder",
+        "en": "Leader"
+      }
     }
   ],
   "partners": [
