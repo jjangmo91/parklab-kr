@@ -494,6 +494,10 @@ def build_index(post_lists):
     meta = site.get("meta", {}); later = site.get("later")
     meta.setdefault("share_title", meta.get("title", "")); meta.setdefault("share_description", meta.get("description", ""))
     data = {k: v for k, v in site.items() if k not in ("text", "ui")}
+    for pt in data.get("partners", []):  # each logo's shape (width / height), so the page can give the logos an even visual size
+        f = os.path.join(SITE, pt.get("img", "")) if isinstance(pt, dict) else ""
+        if f and os.path.isfile(f):
+            with Image.open(f) as im: pt["ar"] = round(im.width / im.height, 3)
     cfg = {"langs": LANGS, "sections": SEC, "tz": CH.get("tz", "Z"), "aliases": CH.get("aliases", {}), "storage_key": CH["storage_key"]}
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     # optional blocks

@@ -1323,7 +1323,7 @@
       "en": "See the activities"
     }
   },
-  "partners_shape": "wide",
+  "partners_shape": "strip",
   "partners_note": {
     "ko": "파크랩에 기여해 온 사람들이 속한 기관입니다.",
     "es": "Instituciones a las que pertenecen quienes han contribuido a ParkLab.",
