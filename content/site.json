@@ -870,8 +870,7 @@
         "ko": "국립농업과학원",
         "es": "Instituto Nacional de Ciencias Agrícolas",
         "en": "National Institute of Agricultural Sciences"
-      },
-      "wide": true
+      }
     },
     {
       "img": "img/lg/v/nie.png",
@@ -916,8 +915,7 @@
         "ko": "서울대학교 환경계획연구소",
         "es": "Instituto de Planificación Ambiental de la SNU",
         "en": "SNU Environmental Planning Institute"
-      },
-      "wide": true
+      }
     },
     {
       "img": "img/lg/v/uos.png",
@@ -956,16 +954,6 @@
       }
     },
     {
-      "img": "img/lg/v/iwmi.png",
-      "url": "https://www.iwmi.kr/",
-      "name": {
-        "ko": "유역통합관리연구원",
-        "es": "Instituto de Gestión Integrada de Cuencas",
-        "en": "Integrated Watershed Management Institute"
-      },
-      "wide": true
-    },
-    {
       "img": "img/lg/v/sia.png",
       "url": "https://si-analytics.ai/",
       "name": {
@@ -975,22 +963,21 @@
       }
     },
     {
+      "img": "img/lg/v/iwmi.png",
+      "url": "https://www.iwmi.kr/",
+      "name": {
+        "ko": "유역통합관리연구원",
+        "es": "Instituto de Gestión Integrada de Cuencas",
+        "en": "Integrated Watershed Management Institute"
+      }
+    },
+    {
       "img": "img/lg/v/aifactory.png",
       "url": "https://aifactory.space/",
       "name": {
         "ko": "인공지능팩토리",
         "es": "AI Factory",
         "en": "AI Factory"
-      },
-      "wide": true
-    },
-    {
-      "img": "img/lg/v/ksic.png",
-      "url": "https://www.ksic.net/",
-      "name": {
-        "ko": "한국공간정보통신",
-        "es": "KSIC",
-        "en": "KSIC"
       }
     },
     {
@@ -1000,8 +987,7 @@
         "ko": "지리소 데이터 스튜디오",
         "es": "Jiriso Data Studio",
         "en": "Jiriso Data Studio"
-      },
-      "wide": true
+      }
     },
     {
       "img": "img/lg/v/carbonace.png",
@@ -1010,8 +996,16 @@
         "ko": "카본에이스",
         "es": "Carbonace",
         "en": "Carbonace"
-      },
-      "wide": true
+      }
+    },
+    {
+      "img": "img/lg/v/ksic.png",
+      "url": "https://www.ksic.net/",
+      "name": {
+        "ko": "한국공간정보통신",
+        "es": "KSIC",
+        "en": "KSIC"
+      }
     },
     {
       "name": "디에이치앤이앤씨",
@@ -1327,7 +1321,7 @@
       "en": "See the activities"
     }
   },
-  "partners_shape": "fit",
+  "partners_shape": "wide",
   "partners_note": {
     "ko": "파크랩에 기여해 온 사람들이 속한 기관입니다.",
     "es": "Instituciones a las que pertenecen quienes han contribuido a ParkLab.",
