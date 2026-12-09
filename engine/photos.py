@@ -31,6 +31,7 @@ PHOTO = (1200, 900)    # landscape photos, 4:3
 FACE = (400, 400)      # profile pictures
 LOGO = (400, 400)      # partner logos, fitted (never cut)
 LOGO_WIDE = (480, 200) # partner logos when site.json says "partners_shape": "wide" (word-mark logos in wide tiles)
+LOGO_FIT = (480, 400)  # and when it says "fit" (each logo at its own shape in a square tile)
 try:
     import pillow_heif; pillow_heif.register_heif_opener()
 except Exception:
@@ -125,7 +126,7 @@ def run(root):
         im = open_upright(src)
         if im is None: continue
         rel = f"img/lg/v/{re.sub(r'[^A-Za-z0-9_-]+', '_', os.path.splitext(os.path.basename(src))[0])}.png"
-        if site.get("partners_shape") == "wide": fit_inside(im, LOGO_WIDE, os.path.join(SITE, rel))
+        if site.get("partners_shape") in ("wide", "fit"): fit_inside(im, LOGO_WIDE if site["partners_shape"] == "wide" else LOGO_FIT, os.path.join(SITE, rel))
         else: fit_contain(im, LOGO, os.path.join(SITE, rel))
         done.append(f"로고 {rel} (site.json 의 partners 에 직접 추가)")
     share = images(find(root, "7_share"))

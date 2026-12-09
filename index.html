@@ -1157,7 +1157,8 @@
      "ko": "국립농업과학원",
      "es": "Instituto Nacional de Ciencias Agrícolas",
      "en": "National Institute of Agricultural Sciences"
-    }
+    },
+    "wide": true
    },
    {
     "img": "img/lg/v/nie.png",
@@ -1202,7 +1203,8 @@
      "ko": "서울대학교 환경계획연구소",
      "es": "Instituto de Planificación Ambiental de la SNU",
      "en": "SNU Environmental Planning Institute"
-    }
+    },
+    "wide": true
    },
    {
     "img": "img/lg/v/uos.png",
@@ -1241,6 +1243,16 @@
     }
    },
    {
+    "img": "img/lg/v/iwmi.png",
+    "url": "https://www.iwmi.kr/",
+    "name": {
+     "ko": "유역통합관리연구원",
+     "es": "Instituto de Gestión Integrada de Cuencas",
+     "en": "Integrated Watershed Management Institute"
+    },
+    "wide": true
+   },
+   {
     "img": "img/lg/v/sia.png",
     "url": "https://si-analytics.ai/",
     "name": {
@@ -1250,40 +1262,14 @@
     }
    },
    {
-    "img": "img/lg/v/iwmi.png",
-    "url": "https://www.iwmi.kr/",
-    "name": {
-     "ko": "유역통합관리연구원",
-     "es": "Instituto de Gestión Integrada de Cuencas",
-     "en": "Integrated Watershed Management Institute"
-    }
-   },
-   {
     "img": "img/lg/v/aifactory.png",
     "url": "https://aifactory.space/",
     "name": {
      "ko": "인공지능팩토리",
      "es": "AI Factory",
      "en": "AI Factory"
-    }
-   },
-   {
-    "img": "img/lg/v/jiriso.png",
-    "url": "https://jiriso-studio.site/",
-    "name": {
-     "ko": "지리소 데이터 스튜디오",
-     "es": "Jiriso Data Studio",
-     "en": "Jiriso Data Studio"
-    }
-   },
-   {
-    "img": "img/lg/v/carbonace.png",
-    "url": "https://www.carbonace.co.kr/",
-    "name": {
-     "ko": "카본에이스",
-     "es": "Carbonace",
-     "en": "Carbonace"
-    }
+    },
+    "wide": true
    },
    {
     "img": "img/lg/v/ksic.png",
@@ -1293,6 +1279,26 @@
      "es": "KSIC",
      "en": "KSIC"
     }
+   },
+   {
+    "img": "img/lg/v/jiriso.png",
+    "url": "https://jiriso-studio.site/",
+    "name": {
+     "ko": "지리소 데이터 스튜디오",
+     "es": "Jiriso Data Studio",
+     "en": "Jiriso Data Studio"
+    },
+    "wide": true
+   },
+   {
+    "img": "img/lg/v/carbonace.png",
+    "url": "https://www.carbonace.co.kr/",
+    "name": {
+     "ko": "카본에이스",
+     "es": "Carbonace",
+     "en": "Carbonace"
+    },
+    "wide": true
    },
    {
     "name": "디에이치앤이앤씨"
@@ -1606,7 +1612,7 @@
     "en": "See the activities"
    }
   },
-  "partners_shape": "wide",
+  "partners_shape": "fit",
   "partners_note": {
    "ko": "파크랩에 기여해 온 사람들이 속한 기관입니다.",
    "es": "Instituciones a las que pertenecen quienes han contribuido a ParkLab.",
@@ -1793,7 +1799,14 @@ section{padding-block:56px}
 .partners.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .partners.wide > *{position:relative;aspect-ratio:5/2;padding:0;border-radius:12px}
 .partners.wide img{position:absolute;left:9%;top:14%;width:82%;height:72%}
-.partners .pname{padding:0 8%;font:700 .84rem/1.3 var(--display);color:#0F4C46;text-align:center;overflow-wrap:anywhere}
+.partners .pname{padding:0 8%;font:700 .84rem/1.3 var(--display);color:#0F4C46;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.partners.fit .pname{padding:0 5%;font-size:.74rem;letter-spacing:-.02em}
+/* "fit": square tiles like the default, but each logo keeps its own shape; a logo marked "wide" takes two tiles */
+.partners.fit{grid-auto-rows:1fr;grid-auto-flow:dense}
+.partners.fit > *{position:relative;padding:0}
+.partners.fit > .w2{grid-column:span 2;aspect-ratio:auto}
+.partners.fit img{position:absolute;left:11%;top:11%;width:78%;height:78%}
+.partners.fit > .w2 img{left:8%;top:16%;width:84%;height:68%}
 #pnote{margin:6px 0 0}
 
 .project{background:var(--mint)}
@@ -2220,17 +2233,18 @@ footer .small{font-size:.8rem}
     return '<div class="person rv"><img class="ph" src="'+esc(p.img)+'" alt="'+esc(pick(p.name,DEF))+'"><div>'+(p.role?'<small class="role">'+tr(p.role)+'</small><br>':'')+'<b>'+tr(p.name)+'</b><br><span>'+tr(p.s)+'</span></div></div>'}).join('');
   if($('contrib'))$('contrib').innerHTML=(D.contributors||[]).map(function(c){
     return '<li><b>'+tr(c.name)+'</b>'+(c.org?'<span>'+tr(c.org)+'</span>':'')+'</li>'}).join('');
-  (function(){var P=D.partners||[],wide=D.partners_shape==='wide',cls='partners'+(wide?' wide':''),h='',open=false;
+  (function(){var P=D.partners||[],shape=D.partners_shape,wide=shape==='wide',fit=shape==='fit',cls='partners'+(wide?' wide':fit?' fit':''),h='',open=false;
     // on a wide screen a row holds up to 9 logos (6 wide ones); more than that are spread over even rows
     function cols(n){var m=wide?6:9;return n<=m?m:Math.ceil(n/Math.ceil(n/m))}
     function tile(p){var nm=pick(p.name,DEF),inner=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(nm)+'" loading="lazy">':'<span class="pname">'+tr(p.name)+'</span>';
-      return p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="'+esc(nm)+'">'+inner+'</a>':'<div title="'+esc(nm)+'">'+inner+'</div>'}
+      var c=fit&&p.wide?' class="w2"':'';
+      return p.url?'<a'+c+' href="'+esc(p.url)+'" target="_blank" rel="noopener" title="'+esc(nm)+'">'+inner+'</a>':'<div'+c+' title="'+esc(nm)+'">'+inner+'</div>'}
     if(P.some(function(p){return p.h})){  // {"h": heading} entries split the list into groups
       P.forEach(function(p){
         if(p.h){h+=(open?'</div>':'')+'<h3 class="pgroup">'+tr(p.h)+'</h3><div class="'+cls+'">';open=true}
         else{if(!open){h+='<div class="'+cls+'">';open=true}h+=tile(p)}});
       $('partners').className='rv';$('partners').innerHTML=h+(open?'</div>':'')}
-    else{$('partners').className=cls+' rv';$('partners').style.setProperty('--pc',cols(P.length));$('partners').innerHTML=P.map(tile).join('')}
+    else{$('partners').className=cls+' rv';$('partners').style.setProperty('--pc',cols(P.reduce(function(n,p){return n+(fit&&p.wide?2:1)},0)));$('partners').innerHTML=P.map(tile).join('')}
     if(D.partners_note){$('pnote').innerHTML=tr(D.partners_note);$('pnote').hidden=false}
   })();
   if(!(D.partners||[]).length)$('partners-wrap').hidden=true;
