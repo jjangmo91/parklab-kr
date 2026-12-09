@@ -611,7 +611,7 @@
     {
       "name": "김연준",
       "org": {
-        "ko": "지리소데이터스튜디오"
+        "ko": "지리소 데이터 스튜디오"
       }
     },
     {
@@ -855,13 +855,6 @@
   ],
   "partners": [
     {
-      "h": {
-        "ko": "공공기관",
-        "es": "Instituciones públicas",
-        "en": "Public institutions"
-      }
-    },
-    {
       "img": "img/lg/v/knps.png",
       "url": "https://www.knps.or.kr/",
       "name": {
@@ -886,13 +879,6 @@
         "ko": "국립생태원",
         "es": "Instituto Nacional de Ecología",
         "en": "National Institute of Ecology"
-      }
-    },
-    {
-      "h": {
-        "ko": "학교",
-        "es": "Universidades",
-        "en": "Universities"
       }
     },
     {
@@ -959,17 +945,6 @@
       }
     },
     {
-      "h": {
-        "ko": "기업",
-        "es": "Empresas",
-        "en": "Companies"
-      },
-      "todo": "디에이치앤이앤씨, 지리소데이터스튜디오, 지오씨엔아이는 공식 로고를 찾지 못해 이름 글자로 넣음. 로고 파일을 6_partners 폴더에 넣으면 교체 가능"
-    },
-    {
-      "name": "디에이치앤이앤씨"
-    },
-    {
       "img": "img/lg/v/mangosystem.png",
       "url": "https://www.mangosystem.com/",
       "name": {
@@ -1006,13 +981,12 @@
       }
     },
     {
-      "name": "지리소데이터스튜디오"
-    },
-    {
+      "img": "img/lg/v/jiriso.png",
+      "url": "https://jiriso-studio.site/",
       "name": {
-        "ko": "지오씨엔아이",
-        "es": "GEO C&I",
-        "en": "GEO C&I"
+        "ko": "지리소 데이터 스튜디오",
+        "es": "Jiriso Data Studio",
+        "en": "Jiriso Data Studio"
       }
     },
     {
@@ -1031,6 +1005,17 @@
         "ko": "한국공간정보통신",
         "es": "KSIC",
         "en": "KSIC"
+      }
+    },
+    {
+      "name": "디에이치앤이앤씨",
+      "todo": "디에이치앤이앤씨와 지오씨엔아이는 공식 로고를 찾지 못해 이름 글자로 넣음. 로고 파일을 6_partners 폴더에 넣으면 교체 가능"
+    },
+    {
+      "name": {
+        "ko": "지오씨엔아이",
+        "es": "GEO C&I",
+        "en": "GEO C&I"
       }
     }
   ],

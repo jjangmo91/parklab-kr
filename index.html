@@ -898,7 +898,7 @@
    {
     "name": "김연준",
     "org": {
-     "ko": "지리소데이터스튜디오"
+     "ko": "지리소 데이터 스튜디오"
     }
    },
    {
@@ -1142,13 +1142,6 @@
   ],
   "partners": [
    {
-    "h": {
-     "ko": "공공기관",
-     "es": "Instituciones públicas",
-     "en": "Public institutions"
-    }
-   },
-   {
     "img": "img/lg/v/knps.png",
     "url": "https://www.knps.or.kr/",
     "name": {
@@ -1173,13 +1166,6 @@
      "ko": "국립생태원",
      "es": "Instituto Nacional de Ecología",
      "en": "National Institute of Ecology"
-    }
-   },
-   {
-    "h": {
-     "ko": "학교",
-     "es": "Universidades",
-     "en": "Universities"
     }
    },
    {
@@ -1246,16 +1232,6 @@
     }
    },
    {
-    "h": {
-     "ko": "기업",
-     "es": "Empresas",
-     "en": "Companies"
-    }
-   },
-   {
-    "name": "디에이치앤이앤씨"
-   },
-   {
     "img": "img/lg/v/mangosystem.png",
     "url": "https://www.mangosystem.com/",
     "name": {
@@ -1292,13 +1268,12 @@
     }
    },
    {
-    "name": "지리소데이터스튜디오"
-   },
-   {
+    "img": "img/lg/v/jiriso.png",
+    "url": "https://jiriso-studio.site/",
     "name": {
-     "ko": "지오씨엔아이",
-     "es": "GEO C&I",
-     "en": "GEO C&I"
+     "ko": "지리소 데이터 스튜디오",
+     "es": "Jiriso Data Studio",
+     "en": "Jiriso Data Studio"
     }
    },
    {
@@ -1317,6 +1292,16 @@
      "ko": "한국공간정보통신",
      "es": "KSIC",
      "en": "KSIC"
+    }
+   },
+   {
+    "name": "디에이치앤이앤씨"
+   },
+   {
+    "name": {
+     "ko": "지오씨엔아이",
+     "es": "GEO C&I",
+     "en": "GEO C&I"
     }
    }
   ],
@@ -1808,7 +1793,7 @@ section{padding-block:56px}
 .partners.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .partners.wide > *{position:relative;aspect-ratio:5/2;padding:0;border-radius:12px}
 .partners.wide img{position:absolute;left:9%;top:14%;width:82%;height:72%}
-.partners .pname{padding:0 8%;font:700 .86rem/1.3 var(--display);color:#0F4C46;text-align:center}
+.partners .pname{padding:0 8%;font:700 .84rem/1.3 var(--display);color:#0F4C46;text-align:center;overflow-wrap:anywhere}
 #pnote{margin:6px 0 0}
 
 .project{background:var(--mint)}
@@ -1937,8 +1922,8 @@ footer .small{font-size:.8rem}
   .tl{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}
   .tl li{padding:20px 18px 0 0;border-left:0;border-top:2px solid var(--line)}
   .tl li::before{left:0;top:-7px}
-  .partners{grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
-  .partners.wide{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .partners{grid-template-columns:repeat(var(--pc,9),minmax(0,1fr));gap:12px}
+  .partners.wide{grid-template-columns:repeat(var(--pc,6),minmax(0,1fr));gap:10px}
 
   .parts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .part{grid-template-columns:1fr}
@@ -2235,7 +2220,9 @@ footer .small{font-size:.8rem}
     return '<div class="person rv"><img class="ph" src="'+esc(p.img)+'" alt="'+esc(pick(p.name,DEF))+'"><div>'+(p.role?'<small class="role">'+tr(p.role)+'</small><br>':'')+'<b>'+tr(p.name)+'</b><br><span>'+tr(p.s)+'</span></div></div>'}).join('');
   if($('contrib'))$('contrib').innerHTML=(D.contributors||[]).map(function(c){
     return '<li><b>'+tr(c.name)+'</b>'+(c.org?'<span>'+tr(c.org)+'</span>':'')+'</li>'}).join('');
-  (function(){var P=D.partners||[],cls='partners'+(D.partners_shape==='wide'?' wide':''),h='',open=false;
+  (function(){var P=D.partners||[],wide=D.partners_shape==='wide',cls='partners'+(wide?' wide':''),h='',open=false;
+    // on a wide screen a row holds up to 9 logos (6 wide ones); more than that are spread over even rows
+    function cols(n){var m=wide?6:9;return n<=m?m:Math.ceil(n/Math.ceil(n/m))}
     function tile(p){var nm=pick(p.name,DEF),inner=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(nm)+'" loading="lazy">':'<span class="pname">'+tr(p.name)+'</span>';
       return p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="'+esc(nm)+'">'+inner+'</a>':'<div title="'+esc(nm)+'">'+inner+'</div>'}
     if(P.some(function(p){return p.h})){  // {"h": heading} entries split the list into groups
@@ -2243,7 +2230,7 @@ footer .small{font-size:.8rem}
         if(p.h){h+=(open?'</div>':'')+'<h3 class="pgroup">'+tr(p.h)+'</h3><div class="'+cls+'">';open=true}
         else{if(!open){h+='<div class="'+cls+'">';open=true}h+=tile(p)}});
       $('partners').className='rv';$('partners').innerHTML=h+(open?'</div>':'')}
-    else{$('partners').className=cls+' rv';$('partners').innerHTML=P.map(tile).join('')}
+    else{$('partners').className=cls+' rv';$('partners').style.setProperty('--pc',cols(P.length));$('partners').innerHTML=P.map(tile).join('')}
     if(D.partners_note){$('pnote').innerHTML=tr(D.partners_note);$('pnote').hidden=false}
   })();
   if(!(D.partners||[]).length)$('partners-wrap').hidden=true;
