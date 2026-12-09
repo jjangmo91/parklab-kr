@@ -990,6 +990,15 @@
       }
     },
     {
+      "img": "img/lg/v/geocni.png",
+      "url": "http://www.geocni.com/",
+      "name": {
+        "ko": "지오씨엔아이",
+        "es": "GEO C&I",
+        "en": "GEO C&I"
+      }
+    },
+    {
       "img": "img/lg/v/carbonace.png",
       "url": "https://www.carbonace.co.kr/",
       "name": {
@@ -1009,14 +1018,7 @@
     },
     {
       "name": "디에이치앤이앤씨",
-      "todo": "디에이치앤이앤씨와 지오씨엔아이는 공식 로고를 찾지 못해 이름 글자로 넣음. 로고 파일을 6_partners 폴더에 넣으면 교체 가능"
-    },
-    {
-      "name": {
-        "ko": "지오씨엔아이",
-        "es": "GEO C&I",
-        "en": "GEO C&I"
-      }
+      "todo": "디에이치앤이앤씨는 공식 로고를 찾지 못해 이름 글자로 넣음. 로고 파일을 6_partners 폴더에 넣으면 교체 가능"
     }
   ],
   "workshops": [
