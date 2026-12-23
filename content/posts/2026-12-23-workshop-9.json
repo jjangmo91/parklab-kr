@@ -1,0 +1,71 @@
+{
+  "slug": "workshop-9",
+  "date": "2026-12-23",
+  "tag": "Workshop",
+  "cover": "../img/ph/ws-2024-4-1.jpg",
+  "links": [
+    {
+      "url": "https://forms.gle/b7wvzR8MjxrXHEcq7",
+      "ko": "참가 신청 · 연사 신청 설문",
+      "es": "Formulario de inscripción y de ponentes (en coreano)",
+      "en": "Sign-up and speaker form (in Korean)"
+    },
+    {
+      "url": "https://map.kakao.com/link/search/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%A7%80%EB%B3%B4%EC%A0%84%ED%98%91%ED%9A%8C%20%EB%B3%B8%EC%82%AC",
+      "ko": "한국산지보전협회 본사 위치 (카카오맵)",
+      "es": "Ubicación de la sede (Kakao Map)",
+      "en": "Venue location (Kakao Map)"
+    }
+  ],
+  "ko": {
+    "t": "제9차 기술 워크숍을 1월 30일 대전에서 엽니다",
+    "s": "2027년 첫 오프라인 워크숍의 날짜와 장소가 정해졌습니다. 참가 신청을 받고, 발표와 실습을 맡을 연사를 12월 31일까지 모집합니다.",
+    "body": [
+      "제9차 국립공원 파크랩 기술 워크숍을 2027년 1월 30일 토요일, 대전 한국산지보전협회 본사에서 엽니다. 2024년에 제4차 워크숍을 열었던 곳입니다.",
+      "## 일정과 장소",
+      "- 날짜: 2027년 1월 30일(토). 시간은 정해지는 대로 알립니다.",
+      "- 장소: 한국산지보전협회 본사 (대전 서구 대덕대로168번길 54)",
+      "- 구성: 발표 세션과 실습 세션",
+      "## 참가 신청",
+      "참석 여부를 설문으로 알려 주세요. 참석이 어려운 분도 응답해 주시면 인원을 파악하는 데 도움이 됩니다. 참가 신청은 1월 20일까지 받습니다.",
+      "소속 기관에 낼 참석 협조 공문이 필요하면 설문에 표시해 주세요.",
+      "## 연사 모집",
+      "기술 워크숍은 회원들이 각자 관심 분야의 지식과 기술을 나누는 자리입니다. 발표(20~30분)나 실습(50~60분)을 맡을 분을 12월 31일까지 같은 설문에서 모집합니다. 가제와 간단한 소개만 적어도 됩니다.",
+      "연사와 시간표가 정해지면 1월 초에 다시 알리겠습니다."
+    ]
+  },
+  "es": {
+    "t": "El 9.º Taller Técnico será el 30 de enero en Daejeon",
+    "s": "Ya hay fecha y lugar para el primer taller presencial de 2027. Abrimos la inscripción y buscamos ponentes para las presentaciones y las prácticas hasta el 31 de diciembre.",
+    "body": [
+      "El 9.º Taller Técnico de ParkLab se celebrará el sábado 30 de enero de 2027 en la sede de la Korea Forest Conservation Association, en Daejeon, donde hicimos el 4.º taller en 2024.",
+      "## Fecha y lugar",
+      "- Fecha: sábado 30 de enero de 2027. Avisaremos del horario en cuanto esté definido.",
+      "- Lugar: sede de la Korea Forest Conservation Association (54 Daedeok-daero 168beon-gil, Seo-gu, Daejeon)",
+      "- Formato: una sesión de presentaciones y una sesión de práctica",
+      "## Inscripción",
+      "Indique en el formulario si va a asistir. Si no puede venir, su respuesta también nos ayuda a calcular cuántas personas seremos. La inscripción está abierta hasta el 20 de enero. El formulario está en coreano.",
+      "Si necesita una carta oficial de invitación para su institución, indíquelo en el formulario.",
+      "## Convocatoria de ponentes",
+      "En los talleres técnicos, los miembros comparten los conocimientos y las técnicas de los temas que les interesan. Hasta el 31 de diciembre buscamos, en el mismo formulario, a quienes quieran dar una presentación (20–30 min) o dirigir una práctica (50–60 min). Basta con un título provisional y una breve descripción.",
+      "Cuando se confirmen los ponentes y el programa, volveremos a avisar a principios de enero."
+    ]
+  },
+  "en": {
+    "t": "The 9th Technical Workshop will be held on 30 January in Daejeon",
+    "s": "The date and venue of the first in-person workshop of 2027 are set. Sign-up is open, and we are looking for speakers for talks and hands-on sessions until 31 December.",
+    "body": [
+      "The 9th ParkLab Technical Workshop will be held on Saturday, 30 January 2027, at the headquarters of the Korea Forest Conservation Association in Daejeon, where we held the 4th workshop in 2024.",
+      "## Date and venue",
+      "- Date: Saturday, 30 January 2027. We will announce the time as soon as it is set.",
+      "- Venue: Korea Forest Conservation Association headquarters (54 Daedeok-daero 168beon-gil, Seo-gu, Daejeon)",
+      "- Format: a session of talks and a hands-on session",
+      "## Sign-up",
+      "Please let us know in the form whether you are coming. If you cannot make it, your answer still helps us with the head count. Sign-up is open until 20 January. The form is in Korean.",
+      "If you need an official letter of invitation for your organisation, say so in the form.",
+      "## Call for speakers",
+      "At the technical workshops, members share the knowledge and skills of the fields they care about. Until 31 December we are looking, in the same form, for people to give a talk (20–30 min) or lead a hands-on session (50–60 min). A working title and a short description are enough.",
+      "Once the speakers and the programme are confirmed, we will post an update in early January."
+    ]
+  }
+}
