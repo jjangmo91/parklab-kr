@@ -562,11 +562,41 @@ def build_index(post_lists):
     missing = []; check_images(data, missing)
     return todos, sorted(set(missing))
 
+def build_shortcuts():
+    """short addresses that pass the visitor on to another site (a sign-up form, say) and carry a link preview of their own.
+    Some chat apps show no preview for the target (KakaoTalk shows none for Google Forms); they read this page instead,
+    and a tap on the card still lands on the target.  content/site.json: "shortcuts": [{"path", "url", "t", "s", "tag"}]"""
+    taken = set(SEC.values()) | {"img", "engine", "content"}
+    for sc in S.get("shortcuts", []):
+        path = sc["path"].strip("/")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", path) or path in taken: sys.exit(f"shortcuts: '{path}' cannot be used as an address")
+        title, desc, url = pick(sc["t"], DEF), pick(sc.get("s", ""), DEF), sc["url"]
+        img = f"img/go/{path}-og.jpg"; out = os.path.join(SITE, img)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        if REDRAW or not os.path.exists(out): card(None, title, sc.get("tag", CH["brand"]), out, (1200, 630))
+        write(os.path.join(SITE, path, "index.html"), f"""<!doctype html><html lang="{DEF}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} | {esc(site_name(DEF))}</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="{esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(site_name(DEF))}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{BASE}/{path}/">
+<meta property="og:image" content="{BASE}/{img}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url={esc(url)}">
+<script>location.replace({json.dumps(url)})</script>
+</head><body><p><a href="{esc(url)}">{esc(title)}</a></p></body></html>
+""")
+
 def build():
     urls = []
     make_og()
     post_lists, counts = build_posts(urls)
     todos, missing = build_index(post_lists)
+    build_shortcuts()
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           f"  <url><loc>{BASE}/</loc><lastmod>{today}</lastmod></url>"]

@@ -1378,5 +1378,19 @@
       "en": "See the activities"
     }
   },
-  "partners_shape": "strip"
+  "partners_shape": "strip",
+  "shortcuts": [
+    {
+      "path": "apply",
+      "url": "https://forms.gle/b7wvzR8MjxrXHEcq7",
+      "tag": "Workshop",
+      "t": {
+        "ko": "제9차 기술 워크숍 참가 · 연사 신청"
+      },
+      "s": {
+        "ko": "2027년 1월 30일(토), 대전 한국산지보전협회. 참가 신청과 발표·실습 연사 신청을 설문으로 받습니다."
+      },
+      "todo": "parklabkr.org/apply/ 는 설문으로 바로 넘어가는 짧은 주소. 워크숍이 끝나면 지우거나 다음 행사 설문으로 바꿀 것"
+    }
+  ]
 }
