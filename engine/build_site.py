@@ -570,7 +570,8 @@ def build():
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           f"  <url><loc>{BASE}/</loc><lastmod>{today}</lastmod></url>"]
-    sm += [f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in urls]
+    # a post dated by its event may lie ahead: the sitemap then says today, never a day in the future
+    sm += [f"  <url><loc>{u}</loc>{f'<lastmod>{min(d, today)}</lastmod>' if d else ''}</url>" for u, d in urls]
     sm.append("</urlset>")
     write(os.path.join(SITE, "sitemap.xml"), "\n".join(sm) + "\n")
     write(os.path.join(SITE, "robots.txt"), f"User-agent: *\nAllow: /\nDisallow: /engine/\nDisallow: /content/\n\nSitemap: {BASE}/sitemap.xml\n")
