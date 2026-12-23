@@ -703,6 +703,7 @@ footer .small{font-size:.8rem}
       (next.time?'<div><dt>'+tr(ui('f_time'))+'</dt><dd>'+tr(next.time)+'</dd></div>':'')+
       (next.place?'<div><dt>'+tr(ui('f_place'))+'</dt><dd>'+tr(next.place)+(next.map?' <a href="'+esc(next.map)+'" target="_blank" rel="noopener">'+tr(ui('map'))+'</a>':'')+'</dd></div>':'')+'</dl>'+
       '<div class="count" id="cd" aria-label="'+esc(pick(ui('countdown'),DEF))+'"></div>'+
+      (next.signup&&next.signup.url?'<div class="prep" id="signup"><div><b>'+tr(next.signup.t||ui('signup_t'))+'</b>'+(next.signup.s?'<p>'+tr(next.signup.s)+'</p>':'')+'</div><a class="btn primary" href="'+esc(next.signup.url)+'" target="_blank" rel="noopener">'+tr(next.signup.btn||ui('signup_btn'))+'</a></div>':'')+
       ((next.parts||[]).length?(next.parts_title?'<p class="eyebrow" style="margin-top:8px">'+tr(next.parts_title)+'</p>':'')+
         '<div class="parts">'+next.parts.map(function(p){return '<div class="part">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'')+'<div>'+(p.min?'<p class="k">'+tr(T('minutes',{min:p.min}))+'</p>':'')+'<p>'+tr(p.t)+'</p></div></div>'}).join('')+'</div>':'')+
       (next.downloads?'<div class="prep" id="prepare"><div><b>'+tr(next.prep_t||ui('prep_t'))+'</b><p>'+tr(next.prep_s||ui('prep_s'))+'</p></div><a class="btn primary" href="#'+SEC.materials+'/'+esc(next.id)+'">'+tr(ui('prep_btn'))+'</a></div>':'')+'</article>';

@@ -55,6 +55,8 @@
   "prep_t": {"ko": "워크숍 전에 준비하세요", "es": "Prepárese antes del taller", "en": "Get ready before the workshop"},
   "prep_s": {"ko": "필요한 프로그램을 설치하고 실습 자료를 내려받으세요.", "es": "Instale los programas necesarios y descargue los materiales de práctica.", "en": "Install the software you need and download the practice materials."},
   "prep_btn": {"ko": "다운로드로 이동", "es": "Ir a las descargas", "en": "Go to downloads"},
+  "signup_t": {"ko": "참가 신청", "es": "Inscripción", "en": "Sign up"},
+  "signup_btn": {"ko": "신청하기", "es": "Inscribirse", "en": "Sign up"},
   "ws_none": {"ko": "다음 일정은 정해지는 대로 이곳에 알립니다.", "es": "Anunciaremos aquí la próxima fecha en cuanto esté definida.", "en": "The next date will be announced here as soon as it is set."},
   "mat_event": {
     "ko": "{date} 워크숍",

@@ -1023,6 +1023,51 @@
   ],
   "workshops": [
     {
+      "id": "ws-2027-9",
+      "status": "next",
+      "date": "2027-01-30",
+      "tag": {
+        "ko": "기술 워크숍",
+        "es": "Taller técnico",
+        "en": "Technical workshop"
+      },
+      "t": {
+        "ko": "제9차 국립공원 파크랩 기술 워크숍",
+        "es": "9.º Taller Técnico de ParkLab",
+        "en": "9th ParkLab Technical Workshop"
+      },
+      "s": {
+        "ko": "2027년 첫 오프라인 워크숍을 대전에서 엽니다. 발표 세션과 실습 세션으로 진행하며, 시간표는 연사가 정해지는 1월 초에 올립니다.",
+        "es": "El primer taller presencial de 2027 se celebra en Daejeon, con una sesión de presentaciones y otra de práctica. Publicaremos el programa a principios de enero, cuando se confirmen los ponentes.",
+        "en": "The first in-person workshop of 2027 takes place in Daejeon, with a session of talks and a hands-on session. The programme will be posted in early January, once the speakers are confirmed."
+      },
+      "place": {
+        "ko": "한국산지보전협회 본사 (대전 서구 대덕대로168번길 54)",
+        "es": "Sede de la Korea Forest Conservation Association, Daejeon (54 Daedeok-daero 168beon-gil, Seo-gu)",
+        "en": "Korea Forest Conservation Association headquarters, Daejeon (54 Daedeok-daero 168beon-gil, Seo-gu)"
+      },
+      "map": "https://map.kakao.com/link/search/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%A7%80%EB%B3%B4%EC%A0%84%ED%98%91%ED%9A%8C%20%EB%B3%B8%EC%82%AC",
+      "signup": {
+        "url": "https://forms.gle/b7wvzR8MjxrXHEcq7",
+        "t": {
+          "ko": "참가 신청 · 연사 모집",
+          "es": "Inscripción y convocatoria de ponentes",
+          "en": "Sign up · Call for speakers"
+        },
+        "s": {
+          "ko": "참석 여부를 설문으로 알려 주세요. 발표(20~30분)나 실습(50~60분)을 맡을 분도 같은 설문에서 신청받습니다. 연사 신청은 12월 31일까지, 참가 신청은 1월 20일까지입니다.",
+          "es": "Indique en el formulario (en coreano) si va a asistir. Quienes quieran dar una presentación (20–30 min) o dirigir una práctica (50–60 min) se inscriben en el mismo formulario. Ponentes: hasta el 31 de diciembre. Asistentes: hasta el 20 de enero.",
+          "en": "Let us know in the form (in Korean) whether you are coming. If you would like to give a talk (20–30 min) or lead a hands-on session (50–60 min), apply in the same form. Speakers: by 31 December. Attendees: by 20 January."
+        },
+        "btn": {
+          "ko": "설문 열기",
+          "es": "Abrir el formulario",
+          "en": "Open the form"
+        }
+      },
+      "todo": "연사가 정해지면 time(시간)과 parts(시간표)를 채우고, signup의 마감 문구를 고칠 것. 행사가 끝나면 status를 past로 바꾸고 signup을 지울 것"
+    },
+    {
       "id": "study-2026-dl",
       "status": "past",
       "date": "2026-02",
