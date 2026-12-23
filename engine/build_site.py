@@ -51,6 +51,8 @@ UI = {k: v for k, v in {**load(os.path.join(HERE, "ui.json")), **S.get("ui", {})
 TEXT = {**UI, "country": CH["country"], "name": CH["name"], **S.get("text", {})}
 ICONS = load(os.path.join(HERE, "icons.json"))  # brand paths from Simple Icons (CC0)
 LINK_ICON = "M10.6 13.4a1 1 0 0 1 0-1.4l3.8-3.8a3 3 0 0 1 4.2 4.2l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.8 3.8a3 3 0 0 1-4.2-4.2l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a1 1 0 0 0 1.4 1.4l3.8-3.8a1 1 0 0 1 1.4 0z"
+# three joined dots: the button that opens the phone's own share sheet (KakaoTalk, Instagram and the rest)
+SHARE_ICON = "M18 15.2a3 3 0 0 0-2.2 1l-6.9-3.5a3 3 0 0 0 0-1.4l6.9-3.5a3 3 0 1 0-.8-1.8L8.1 9.5a3 3 0 1 0 0 5l6.9 3.5a3 3 0 1 0 3-2.8z"
 FONT_DIR = os.environ.get("PARKLAB_FONTS", "/usr/share/fonts/opentype/noto")
 F_BOLD = os.path.join(FONT_DIR, "NotoSansCJK-Bold.ttc")
 F_BLACK = os.path.join(FONT_DIR, "NotoSansCJK-Black.ttc")
@@ -124,15 +126,19 @@ def logo_plate(size, alpha=240):
     return plate
 
 def card(src, title, tag, out, size):
+    """share card of a post, guide or tool; without a cover photo (src empty) it is drawn on the brand colour"""
     W, H = size
-    img = cover(Image.open(os.path.join(CONTENT, src)).convert("RGB"), W, H).convert("RGBA")
-    # darken the lower part so the title reads well on any picture
-    grad = Image.new("L", (1, H))
-    for y in range(H):
-        k = max(0.0, (y / H - 0.25) / 0.75)
-        grad.putpixel((0, y), int(235 * min(1, k ** 0.9)))
-    shade = Image.new("RGBA", (W, H), (9, 40, 36, 0)); shade.putalpha(grad.resize((W, H)))
-    img.alpha_composite(shade)
+    if src:
+        img = cover(Image.open(os.path.join(CONTENT, src)).convert("RGB"), W, H).convert("RGBA")
+        # darken the lower part so the title reads well on any picture
+        grad = Image.new("L", (1, H))
+        for y in range(H):
+            k = max(0.0, (y / H - 0.25) / 0.75)
+            grad.putpixel((0, y), int(235 * min(1, k ** 0.9)))
+        shade = Image.new("RGBA", (W, H), (9, 40, 36, 0)); shade.putalpha(grad.resize((W, H)))
+        img.alpha_composite(shade)
+    else:
+        img = og_glow(W, H, (21, 96, 88), (8, 44, 40)); img.alpha_composite(og_contours(W, H, (127, 214, 200), 30))
     d = ImageDraw.Draw(img)
     pad = round(W * 0.06)
     fs = round(H * (0.085 if W > H else 0.072))
@@ -276,6 +282,8 @@ h2{font-size:1.15rem;margin:28px 0 10px;color:var(--teal)}
 .share a,.share button{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;padding:0;cursor:pointer;color:#fff;text-decoration:none}
 .share svg{width:22px;height:22px;fill:currentColor}
 .share .fb{background:#0866FF}.share .wa{background:#25D366}.share .x{background:#000}.share .li{background:#0A66C2}
+.share .ns{background:#0F4C46}.share .ig{background:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7)}
+.share [hidden]{display:none}
 .share .cp{background:var(--soft);color:var(--teal);border:1px solid var(--line)}
 .share a:hover,.share button:hover{transform:translateY(-2px)}
 #ok{font-size:.85rem;color:var(--sea);min-height:1.4em;margin-top:6px}
@@ -306,8 +314,9 @@ def flags_html(pre="", cls="flags"):
 def site_name(lang): return pick(CH["name"], lang)
 def name_en(): return CH["name"].get("en") or site_name(DEF)
 
-def page(lang, kind, title, desc, img_rel, body, urls, date=None, tag=None, css=""):
-    """one static page; urls = {language: absolute address} of every language this page exists in"""
+def page(lang, kind, title, desc, img_rel, body, urls, date=None, tag=None, css="", cover=True, ig=None):
+    """one static page; urls = {language: absolute address} of every language this page exists in.
+    cover=False leaves the picture out of the page (it is still the link preview); ig is the square card to save for Instagram"""
     pre = "../../" if lang == DEF else "../../../"
     on = SEC[{"news": "news", "guide": "guides", "tool": "tools"}[kind]]
     navs = [(SEC[k], L("nav_" + k, lang)) for k in ("home", "workshops", "materials", "guides", "news")]
@@ -344,21 +353,25 @@ def page(lang, kind, title, desc, img_rel, body, urls, date=None, tag=None, css=
 <div class="lang" role="group" aria-label="{esc(L('language', lang))}">{switch}</div></div>
 <nav aria-label="{esc(L('menu', lang))}"><ul class="wrap">{nav}</ul></nav></header>
 <main class="wrap"><article>{meta}<h1>{esc(title)}</h1><p class="lead">{esc(desc)}</p>
-<img class="cover" src="{pre}{img_rel}" alt="">
+{f'<img class="cover" src="{pre}{img_rel}" alt="">' if cover else ''}
 {body}
 <h2>{esc(L('share', lang))}</h2>
 <div class="share">
+<button type="button" class="ns" id="nshare" hidden aria-label="{esc(L('share_app', lang))}" title="{esc(L('share_app', lang))}">{svg(SHARE_ICON)}</button>
 <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={u}" aria-label="Facebook" title="Facebook">{svg(ICONS['facebook'])}</a>
 <a class="wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text={wt}" aria-label="WhatsApp" title="WhatsApp">{svg(ICONS['whatsapp'])}</a>
 <a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url={u}&amp;text={t}" aria-label="X" title="X">{svg(ICONS['x'])}</a>
 <a class="li" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" aria-label="LinkedIn" title="LinkedIn">{svg(ICONS['linkedin'])}</a>
+{f'<a class="ig" id="igsave" href="{pre}{ig}" download="{esc(os.path.basename(ig))}" aria-label="{esc(L("save_ig", lang))}" title="{esc(L("save_ig", lang))}">{svg(ICONS["instagram"])}</a>' if ig else ''}
 <button type="button" class="cp" id="copy" data-url="{url}" aria-label="{esc(L('copy', lang))}" title="{esc(L('copy', lang))}">{svg(LINK_ICON)}</button>
 </div><p id="ok" aria-live="polite"></p>
 {back}
 </article></main>
 <footer><div class="wrap">© {CH['year']} {esc(name_en())}</div></footer>
 <script>try{{localStorage.setItem({json.dumps(CH['storage_key'])},'{lang}')}}catch(e){{}}</script>
-<script>document.getElementById('copy').addEventListener('click',function(e){{var u=e.currentTarget.dataset.url;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){{document.getElementById('ok').textContent={json.dumps(L('copied', lang))}}},function(){{prompt('URL',u)}})}});</script>
+<script>document.getElementById('copy').addEventListener('click',function(e){{var u=e.currentTarget.dataset.url;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){{document.getElementById('ok').textContent={json.dumps(L('copied', lang))}}},function(){{prompt('URL',u)}})}});
+var ns=document.getElementById('nshare');if(navigator.share){{ns.hidden=false;ns.addEventListener('click',function(){{navigator.share({{title:{json.dumps(title)},url:{json.dumps(url)}}}).catch(function(){{}})}})}}
+var ig=document.getElementById('igsave');if(ig)ig.addEventListener('click',function(){{document.getElementById('ok').textContent={json.dumps(L('saved_ig', lang))}}});</script>
 </body></html>
 """
 
@@ -431,12 +444,13 @@ def build_posts(urls):
                 c = p[lang]
                 for ck, size in (("og", (1200, 630)), ("ig", (1080, 1080))):
                     out = os.path.join(SITE, f"{img_dir}/{s}-{ck}-{lang}.jpg")
-                    if REDRAW or not os.path.exists(out): card(p["cover"], c["t"], p["tag"], out, size)
+                    if REDRAW or not os.path.exists(out): card(p.get("cover"), c["t"], p["tag"], out, size)
                 pre = "../../" if lang == DEF else "../../../"
                 body, rich = body_html(c["body"], f"{pre}{img_dir}/{s}/")
                 write(os.path.join(SITE, sec, s, *([] if lang == DEF else [lang]), "index.html"),
                       page(lang, kind, c["t"], c["s"], f"{img_dir}/{s}-og-{lang}.jpg", body + links_html(p.get("links"), lang),
-                           page_urls, p["date"], p["tag"], RICH_CSS if rich else ""))
+                           page_urls, p["date"], p["tag"], RICH_CSS if rich else "",
+                           cover=bool(p.get("cover")), ig=f"{img_dir}/{s}-ig-{lang}.jpg"))
                 urls.append((page_urls[lang], p["date"]))
             lst.append({"slug": s, "date": p["date"], "tag": p["tag"], "langs": langs,
                         "imgs": {l: f"{img_dir}/{s}-og-{l}.jpg" for l in langs},
